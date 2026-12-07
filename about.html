@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><!-- demo only: remove on every page at launch (LAUNCH.md) -->
+<title>About Maya Foundation: a Kolkata society since 2001</title>
+<meta name="description" content="Who runs Maya Foundation, a Kolkata charity since 2001: our history, vision and mission, governing body, annual and audit reports, and registrations (80G, 12AA, NGO Darpan).">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About Maya Foundation">
+<meta property="og:description" content="A Kolkata society since 2001: history, governing body, reports and registrations.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<meta name="theme-color" content="#0e4b50">
+<!-- <link rel="canonical" href="https://mayafoundation.net/"> once the new site is live on the domain -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="about">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&family=Hanken+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="site.css?v=22">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<!-- page CSS: a shorter photo hero, the on-this-page bar, the four areas and values, the history line that draws as
+     you scroll, the letter, the people, the organisation chart, the report lists, the registrations band and the partners -->
+<style>
+  /* the hero: the same full-bleed photograph as home, three quarters of a screen, so the page bar shows under it */
+  .hero--page .hero__bg { --ly-pos: 60% 35%; }
+
+  main > section[id] { scroll-margin-top: calc(var(--nav) + 64px); }
+
+  /* who we are */
+  .lede { font: var(--display-weight) clamp(22px, 1.9vw, 28px)/1.4 var(--font-display); letter-spacing: var(--display-tracking); }
+  .areas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); margin: 96px 0 0; padding: 0; list-style: none; counter-reset: area; }
+  .areas li { display: grid; gap: var(--s-3); align-content: start; padding-top: var(--s-5); border-top: 2px solid var(--p-ink); counter-increment: area; }
+  .areas li::before { content: "0" counter(area); font: 500 var(--t-label)/1 var(--font-text); color: #a6432d; }
+  .areas h3, .values h3, .person h3, .org h3 { font: var(--display-weight) var(--t-card)/1.25 var(--font-display); letter-spacing: var(--display-tracking); }
+  .areas p { color: var(--p-muted); }
+  /* the four values as tall photographs: the letter in marigold at the top, the word over a dark foot */
+  .values { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); margin: var(--s-6) 0 0; padding: 0; list-style: none; }
+  .values li { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 3 / 4; border-radius: var(--r-md); background: var(--p-action);
+    display: flex; flex-direction: column; justify-content: space-between; padding: var(--s-5); color: #fbf5ec;
+    box-shadow: 0 18px 40px -26px rgb(43 33 24 / .7); transition: transform 460ms cubic-bezier(.2, .8, .2, 1), box-shadow 460ms ease; }
+  .values img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 900ms cubic-bezier(.2, .8, .2, 1); }
+  .values li::after { content: ""; position: absolute; inset: 0; z-index: -1; transition: opacity 460ms ease;
+    background: linear-gradient(180deg, rgb(11 58 62 / .5) 0%, rgb(11 58 62 / 0) 28%, rgb(11 40 42 / .55) 58%, rgb(11 40 42 / .94) 100%); }
+  .values b { font: 400 clamp(72px, 7vw, 112px)/.8 var(--font-display); letter-spacing: -0.03em; color: var(--p-accent); text-shadow: 0 2px 24px rgb(0 0 0 / .25); }
+  .values h3 { color: #fbf5ec; }
+  .values p { color: rgb(251 245 236 / .82); margin-top: var(--s-1); }
+  .values li:hover { transform: translateY(-8px); box-shadow: 0 0 0 3px var(--p-accent), 0 32px 48px -24px rgb(43 33 24 / .7); }
+  .values li:hover img { transform: scale(1.07); }
+  .values-head { margin-top: 96px; }
+
+  /* history: a line down the left that draws itself as the section scrolls past; each year's dot lights as the line reaches it */
+  .tl { position: relative; margin: 0; padding: 0 0 0 var(--s-7); list-style: none; display: grid; gap: var(--s-7); }
+  .tl::before, .tl::after { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+  .tl::after { background: #a6432d; transform-origin: top; }
+  .tl li { position: relative; display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--s-2) var(--gutter); }
+  .tl li::before { content: ""; position: absolute; left: calc(-1 * var(--s-7)); top: 6px; width: 16px; height: 16px; border-radius: 50%;
+    background: var(--p-bg); border: 2px solid #a6432d; }
+  .tl__year { font: var(--display-weight) clamp(28px, 2.6vw, 40px)/1 var(--font-display); letter-spacing: var(--display-tracking-xl); color: #a6432d; }
+  .tl h3 { font: 500 var(--t-body)/1.4 var(--font-text); margin-bottom: var(--s-1); }
+  .tl p { color: var(--p-muted); max-width: 60ch; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .tl::after { animation: tl-draw linear both; animation-timeline: --tl; animation-range: entry 40% exit 30%; }
+      .tl { view-timeline: --tl block; }
+      .tl li::before { animation: tl-dot linear both; animation-timeline: view(); animation-range: entry 60% cover 50%; }
+      .tl li > * { animation: tl-in linear both; animation-timeline: view(); animation-range: entry 20% cover 40%; }
+    }
+  }
+  @keyframes tl-draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes tl-dot { from { background: var(--p-bg); scale: .6; } to { background: #a6432d; scale: 1; } }
+  @keyframes tl-in { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: none; } }
+
+  /* vision and mission on teal */
+  .vm { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+  .vm > div { display: grid; gap: var(--s-4); align-content: start; padding-top: var(--s-5); border-top: 1px solid var(--line-strong); }
+  .vm .t-label { color: var(--p-accent); }
+  .vm p:not(.t-label) { font: var(--display-weight) clamp(21px, 1.7vw, 26px)/1.45 var(--font-display); letter-spacing: var(--display-tracking); }
+
+  /* the secretary's letter beside a framed portrait */
+  .portrait { margin: 0; padding: 10px 10px 0; background: #fbf5ec; border: 1px solid rgb(43 33 24 / .14); border-radius: var(--r-md);
+    box-shadow: 0 2px 4px rgb(43 33 24 / .06), 0 24px 48px -28px rgb(43 33 24 / .55); position: sticky; top: calc(var(--nav) + 88px); }
+  .portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: calc(var(--r-md) - 4px); }
+  .portrait figcaption { display: grid; gap: 2px; padding: var(--s-4) var(--s-2); }
+  .portrait figcaption b { font: var(--display-weight) 20px/1.2 var(--font-display); }
+  .portrait figcaption span { font-size: var(--t-small); color: var(--p-muted); }
+  .letter { display: grid; gap: var(--s-4); max-width: 64ch; }
+  .letter blockquote { margin: 0 0 var(--s-3); padding-left: var(--s-5); border-left: 3px solid var(--p-accent);
+    font: var(--display-weight) clamp(24px, 2.2vw, 32px)/1.35 var(--font-display); letter-spacing: var(--display-tracking); }
+  .letter details { display: grid; gap: var(--s-4); }
+  .letter details > p { margin-top: var(--s-4); }
+  .letter summary { display: inline-flex; align-items: center; gap: var(--s-2); width: fit-content; cursor: pointer; list-style: none;
+    font: 500 var(--t-small)/1 var(--font-text); color: var(--p-action); padding: var(--s-3) var(--s-4); border: 1px solid var(--line-strong); border-radius: 999px; }
+  .letter summary::-webkit-details-marker { display: none; }
+  .letter summary::after { content: "+"; font-size: 18px; transition: rotate 200ms ease; }
+  .letter details[open] summary::after { rotate: 45deg; }
+  .letter summary:hover { border-color: var(--p-ink); }
+  .letter .sign { font: var(--display-weight) 20px/1.3 var(--font-display); }
+
+  /* the governing body */
+  .people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
+  .person { display: flex; align-items: center; gap: var(--s-4); padding: var(--s-4); border-radius: var(--r-md); background: #fbf5ec; border: 1px solid rgb(43 33 24 / .12);
+    transition: border-color 200ms ease, transform 300ms cubic-bezier(.2, .8, .2, 1); }
+  .person:hover { border-color: var(--p-ink); transform: translateY(-3px); }
+  .person__mono { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--p-action); color: var(--p-inv-ink);
+    font: 400 20px/1 var(--font-display); letter-spacing: .02em; }
+  .person--lead .person__mono { background: var(--p-accent); color: var(--p-accent-ink); }
+  .person p { font-size: var(--t-small); color: var(--p-muted); }
+  /* hover, focus or tap a member: their details open in a teal card under theirs, over what follows; a + turns to x */
+  .person { position: relative; cursor: default; }
+  .person::after { content: "+"; margin-left: auto; align-self: center; font: 400 22px/1 var(--font-text); color: var(--p-muted); transition: rotate 200ms ease; }
+  .person:is(:hover, :focus-within) { z-index: 6; border-color: var(--p-ink); }
+  .person:is(:hover, :focus-within)::after { rotate: 45deg; }
+  .person:focus-visible { outline: 2px solid var(--p-action); outline-offset: 3px; }
+  .person__more { position: absolute; left: 0; right: 0; top: calc(100% + 8px); display: grid; gap: var(--s-3); margin: 0; padding: var(--s-5);
+    border-radius: var(--r-md); background: var(--p-inv-bg); color: var(--p-inv-ink); box-shadow: 0 24px 48px -20px rgb(11 40 42 / .6);
+    opacity: 0; visibility: hidden; translate: 0 -6px; transition: opacity 200ms ease, translate 260ms cubic-bezier(.2, .8, .2, 1), visibility 0s 260ms; }
+  .person__more::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }   /* bridges the gap so the pointer can reach the phone link */
+  .person:is(:hover, :focus-within) .person__more { opacity: 1; visibility: visible; translate: none; transition-delay: 0s; }
+  .person__more > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: var(--s-3); }
+  .person__more dt { font: 500 var(--t-label)/1.5 var(--font-text); color: var(--p-inv-muted); }
+  .person__more dd { margin: 0; font-size: var(--t-small); line-height: 1.5; }
+  .person__more a { color: var(--p-accent); text-decoration: underline; text-underline-offset: 3px; }
+  .person__more a:hover { text-decoration-thickness: 2px; }
+
+  /* the organisation chart, rebuilt from the 2024-25 organogram: the committee, a bar to the secretary and the treasurer,
+     then each one's units in a panel; every unit card names its head, its partner and the team under the head */
+  .org { margin-top: 96px; }
+  .org__tree { --tick: 28px; margin-top: var(--s-7); display: grid; justify-items: center; }
+  .org__node { position: relative; z-index: 1; padding: var(--s-3) var(--s-6); border-radius: var(--r-md); background: var(--p-action); color: var(--p-inv-ink);
+    font: 500 var(--t-small)/1.2 var(--font-text); text-align: center; box-shadow: 0 10px 22px -14px rgb(11 40 42 / .7); }
+  .org__node--top { background: #0b3a3e; padding-inline: var(--s-7); }
+  .org__branches { position: relative; width: 100%; display: grid; grid-template-columns: 5fr 1fr; gap: var(--gutter); margin-top: var(--tick); padding-top: var(--tick); }
+  /* the committee's line down, and the bar across to the middle of both branches */
+  .org__branches::before { content: ""; position: absolute; left: 50%; top: calc(-1 * var(--tick)); height: var(--tick); border-left: 2px solid #a6432d; }
+  .org__branches::after { content: ""; position: absolute; top: 0; left: calc((100% - var(--gutter)) * 5 / 12); right: calc((100% - var(--gutter)) / 12 - 1px); border-top: 2px solid #a6432d; }
+  .org__branch { position: relative; display: grid; justify-items: center; align-content: start; }
+  .org__branch::before { content: ""; position: absolute; left: 50%; top: calc(-1 * var(--tick)); height: var(--tick); border-left: 2px solid #a6432d; }
+  .org__units { position: relative; width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-3); margin: var(--tick) 0 0; padding: var(--s-4);
+    list-style: none; border: 1px dashed rgb(166 67 45 / .45); border-radius: var(--r-lg); background: rgb(251 245 236 / .5); }
+  .org__units::before { content: ""; position: absolute; left: 50%; top: calc(-1 * var(--tick) - 1px); height: var(--tick); border-left: 2px solid #a6432d; }
+  .org__branch--acc .org__units { grid-template-columns: minmax(0, 1fr); }
+  .org__units li { display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--s-1); padding: var(--s-4); border-radius: var(--r-md); background: #fbf5ec;
+    border: 1px solid rgb(43 33 24 / .12); text-align: left; transition: border-color 200ms ease, transform 300ms cubic-bezier(.2, .8, .2, 1); }
+  .org__units li:hover { border-color: var(--p-ink); transform: translateY(-2px); }
+  .org__head { font: 500 var(--t-label)/1.4 var(--font-text); color: #a6432d; }
+  .org__units h3 { font: 500 var(--t-small)/1.35 var(--font-text); letter-spacing: 0; }
+  .org__note { font-size: 13px; line-height: 1.45; color: var(--p-muted); }
+  .org__team { margin-top: var(--s-3); padding-top: var(--s-3); border-top: 1px solid var(--line); font-size: 13px; line-height: 1.45; }
+  .org__team span { display: block; font: 500 var(--t-label)/1.4 var(--font-text); color: var(--p-muted); }
+  .org__team span::before { content: "\2193\00a0"; color: #a6432d; }
+  @media (max-width: 1279px) { .org__units { grid-template-columns: repeat(4, minmax(0, 1fr)); } .org__branches { grid-template-columns: 4fr 1fr; }
+    .org__branches::after { left: calc((100% - var(--gutter)) * 4 / 10); right: calc((100% - var(--gutter)) / 10 - 1px); } }
+  @media (max-width: 1023px) {
+    .org__branches { grid-template-columns: minmax(0, 1fr); row-gap: calc(var(--tick) * 2); }
+    .org__branches::after { display: none; }
+    .org__units { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 639px) { .org__units { grid-template-columns: minmax(0, 1fr); padding: var(--s-3); } }
+
+  /* reports: two lists of downloadable PDFs */
+  .docs__label { font: 500 var(--t-label)/1.4 var(--font-text); color: #a6432d; margin-bottom: var(--s-3); }
+  .docs { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .docs a { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: var(--s-4); padding: var(--s-4) var(--s-2);
+    border-bottom: 1px solid var(--line); transition: background-color 200ms ease, padding 300ms cubic-bezier(.2, .8, .2, 1); }
+  .docs a:hover { background: var(--p-surface); padding-inline: var(--s-4); }
+  .docs b { font: var(--display-weight) 24px/1.2 var(--font-display); letter-spacing: var(--display-tracking); }
+  .docs small { font: 500 var(--t-label)/1 var(--font-text); color: var(--p-muted); }
+  .docs svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; color: var(--p-action); transition: translate 300ms ease; }
+  .docs a:hover svg { translate: 0 3px; }
+
+  /* registrations on the page's one terracotta band */
+  .regs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin: 0; }
+  .regs > div { display: grid; gap: var(--s-2); align-content: start; padding-top: var(--s-4); border-top: 1px solid var(--line-strong); }
+  .regs dt { font: 500 var(--t-label)/1.4 var(--font-text); color: var(--muted); }
+  .regs dd { margin: 0; font: var(--display-weight) clamp(24px, 2vw, 30px)/1.2 var(--font-display); letter-spacing: var(--display-tracking); }
+  .regs dd span { display: block; margin-top: var(--s-2); font: 400 var(--t-small)/1.5 var(--font-text); color: var(--muted); letter-spacing: 0; }
+
+  /* partners: grouped lists */
+  .partners { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-7) var(--gutter); }
+  .partners h3 { font: 500 var(--t-label)/1.4 var(--font-text); color: #a6432d; padding-bottom: var(--s-3); margin-bottom: var(--s-3); border-bottom: 1px solid var(--line); }
+  .partners ul { display: grid; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+
+  @media (max-width: 1023px) {
+    .areas, .values { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-6); }
+    .people, .regs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .partners { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .portrait { position: static; max-width: 360px; margin-bottom: var(--s-6); }
+  }
+  @media (max-width: 639px) {
+    .areas, .people, .regs, .vm, .partners { grid-template-columns: minmax(0, 1fr); }
+    .values { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); } .values li { padding: var(--s-4); }
+    .areas, .values-head, .org { margin-top: 64px; }
+    .tl { padding-left: var(--s-6); }
+    .tl li { grid-template-columns: minmax(0, 1fr); }
+    .tl li::before { left: calc(-1 * var(--s-6)); }
+    .values b { font-size: 64px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .values li, .values img, .person, .person__more, .docs a, .docs svg { transition: none; } .values li:hover, .values li:hover img, .person:hover { transform: none; } }
+
+  /* photo is king: the four areas as framed prints, the centres gallery, photographs in the history line,
+     the mission over a full-bleed photograph and the partners at work */
+  .areas li { border-top: 0; padding-top: 0; }
+  .area__pic { order: -1; }   /* the photograph first, then the number and the words */
+  @media (min-width: 1024px) { .area__pic { aspect-ratio: 4 / 5; } }   /* tall prints across the row: the photographs lead */
+  .area__pic { position: relative; margin: 0 0 var(--s-2); aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-md); background: var(--p-surface);
+    box-shadow: 0 0 0 1px rgb(43 33 24 / .1), 0 18px 36px -24px rgb(43 33 24 / .55); }
+  .area__pic img, .gallery img, .pt-pics img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 700ms cubic-bezier(.2, .8, .2, 1); }
+  .areas li:hover .area__pic img, .gallery figure:hover img, .pt-pics figure:hover img { transform: scale(1.05); }
+  .area__pic::after, .gallery figure::after, .pt-pics figure::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+    background: linear-gradient(-45deg, transparent 60%, rgb(255 250 240 / .4) 70%, transparent 100%) no-repeat; background-size: 250% 250%; background-position: -100% -100%; mix-blend-mode: screen; }
+  @media (prefers-reduced-motion: no-preference) {
+    .area__pic::after, .gallery figure::after, .pt-pics figure::after { transition: background-position 650ms cubic-bezier(.2, 0, 0, 1); }
+    .areas li:hover .area__pic::after, .gallery figure:hover::after, .pt-pics figure:hover::after { background-position: 100% 100%; }
+  }
+  .gallery-head { margin-top: 112px; margin-bottom: var(--s-6); }
+  .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(180px, 17vw, 260px); gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
+  .gallery li:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .gallery li:nth-child(2), .gallery li:nth-child(5), .gallery li:nth-child(6) { grid-column: span 2; }
+  .gallery figure, .pt-pics figure { position: relative; margin: 0; height: 100%; overflow: hidden; border-radius: var(--r-md); background: var(--p-surface); }
+  .gallery figcaption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding: var(--s-6) var(--s-4) var(--s-3); color: #fbf5ec;
+    font: 500 var(--t-small)/1.3 var(--font-text); background: linear-gradient(transparent, rgb(20 16 12 / .72)); }
+  .tl__pic { display: block; width: min(100%, 420px); aspect-ratio: 16 / 10; object-fit: cover; margin-top: var(--s-4); border-radius: var(--r-md);
+    border: 8px solid #fbf5ec; box-shadow: 0 0 0 1px rgb(43 33 24 / .12), 0 18px 36px -24px rgb(43 33 24 / .55); }
+  .vm-band { position: relative; overflow: clip; isolation: isolate; }
+  .vm-band__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .vm-band::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(14 75 80 / .78), rgb(11 58 62 / .88)); }
+  @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+    .vm-band__bg { animation: vm-drift linear both; animation-timeline: view(); scale: 1.12; } } }
+  @keyframes vm-drift { from { translate: 0 -5%; } to { translate: 0 5%; } }
+  .pt-pics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin: 0 0 var(--s-8); padding: 0; list-style: none; }
+  .pt-pics figure { height: auto; overflow: visible; background: none; }
+  .pt-pics figure > img { aspect-ratio: 3 / 2; height: auto; border-radius: var(--r-md); }
+  .pt-pics figure { display: grid; gap: var(--s-3); }
+  .pt-pics figure::after { inset: 0 0 auto; aspect-ratio: 3 / 2; border-radius: var(--r-md); }
+  .pt-pics figure:has(img) { isolation: isolate; }
+  .pt-pics figcaption { display: grid; gap: 2px; font-size: var(--t-small); color: var(--p-muted); }
+  .pt-pics figcaption b { font: var(--display-weight) 20px/1.25 var(--font-display); color: var(--p-ink); }
+  @media (max-width: 1023px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 200px; } .gallery li:nth-child(n) { grid-column: span 1; grid-row: span 1; } .gallery li:nth-child(1) { grid-column: span 2; grid-row: span 2; } .pt-pics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); } }
+  @media (max-width: 639px) { .gallery { grid-auto-rows: 150px; } .gallery-head { margin-top: 72px; } .pt-pics { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { .area__pic img, .gallery img, .pt-pics img { transition: none; } .areas li:hover .area__pic img, .gallery figure:hover img, .pt-pics figure:hover img { transform: none; } }
+</style>
+
+</head>
+<body>
+<header class="nav nav--centre nav--tone site-nav">
+  <div class="nav__top">
+    <div class="wrap nav__top-in">
+      <p class="nav__note"><span class="dot" aria-hidden="true"></span>Donations are tax-exempt under Section 80G</p>
+      <ul class="nav__contact" aria-label="Contact">
+        <li><a href="tel:+919230810206">+91 92308 10206</a></li>
+        <li><a href="mailto:mayacharity@gmail.com">mayacharity@gmail.com</a></li>
+        <li><a href="https://www.facebook.com/mayafoundation.net/">Facebook</a></li>
+        <li><a href="https://www.instagram.com/mayafoundation_ngo/">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="index.html"><img src="img/mark.png" alt="" width="94" height="77">Maya Foundation</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="about.html" aria-current="page">About <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Who we are</p>
+              <a href="about.html#profile">Profile<span>Registered in Kolkata in 2001</span></a>
+              <a href="about.html#history">History<span>From Kolkata's slums to rural Bengal</span></a>
+              <a href="about.html#mission">Vision and mission<span>What we work towards</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">People</p>
+              <a href="about.html#secretary">From the secretary<span>This year's letter</span></a>
+              <a href="about.html#governing-body">Governing body<span>Our elected committee</span></a>
+              <a href="about.html#team">Organisation chart<span>Who runs each programme</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Accountability</p>
+              <a href="about.html#reports">Annual reports<span>Every year from 2017</span></a>
+              <a href="about.html#audit">Audit reports<span>Our audited accounts</span></a>
+              <a href="about.html#partners">Partners and donors<span>Who we work with</span></a>
+            </div>
+            <a class="menu-card span-3" href="about.html#registrations">
+              <div class="panel"><img class="frame__img" src="img/menu-about.jpg" alt="Residents and staff of our shelter for homeless women with their banners on a Kolkata street" width="800" height="480" loading="lazy" data-source="client" data-subject="staff on an enrolment drive"></div>
+              <span class="t-card">Registered and audited</span>
+              <span class="t-small muted">80G, 12AA and NGO Darpan</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item">
+        <a class="nav__link" href="programmes.html">What we do <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Programmes</p>
+              <a href="programmes.html#shelters">Shelters<span>Beds, meals and health checks</span></a>
+              <a href="programmes.html#school">School for girls<span>100 girls live and study</span></a>
+              <a href="programmes.html#nabadisha">Nabadisha centre<span>Coaching with Kolkata Police</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">More programmes</p>
+              <a href="programmes.html#women">Skills for women<span>Certified courses and livestock</span></a>
+              <a href="programmes.html#health">Health camps<span>Check-ups in slums and villages</span></a>
+              <a href="programmes.html#meals">Mid-day meals<span>Lunch in 31 schools</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Through the year</p>
+              <a href="programmes.html#events">Events and celebrations<span>Festivals, camps and drives</span></a>
+              <a href="programmes.html#amphan">Cyclone Amphan relief<span>6,000+ people reached</span></a>
+              <a href="stories.html">Success stories<span>The people behind the work</span></a>
+            </div>
+            <a class="menu-card span-3" href="programmes.html#shelters">
+              <div class="panel"><img class="frame__img" src="img/menu-shelter.jpg" alt="The Maya Foundation shelter for urban homeless people in Jadavpur" width="400" height="400" loading="lazy" data-source="client" data-subject="shelter building"></div>
+              <span class="t-card">Seven city shelters</span>
+              <span class="t-small muted">Run with the state from 2012</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="stories.html">Stories</a></div>
+      <div class="nav__item"><a class="nav__link" href="get-involved.html">Get involved</a></div>
+      <div class="nav__item"><a class="nav__link" href="contact.html">Contact</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__ghost" href="get-involved.html#volunteer">Volunteer</a>
+      <a class="btn btn--primary" href="donate.html">Donate</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--photo hero--page ground-inverse" data-enter data-calm="left" data-box="none" data-tone="dark" aria-labelledby="hero-h">
+    <img class="hero__bg" src="img/about/hero.jpg" srcset="img/about/hero-800.jpg 800w, img/about/hero.jpg 1600w" sizes="100vw" alt="Women and girls in yellow team shirts holding footballs at a Maya Foundation sports programme" width="1600" height="966" fetchpriority="high" data-source="client" data-subject="women and girls at a sports programme">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">A caring hand and a friendly smile, since 2001</h1>
+        <p class="hero__lead">A non-political, non-profit society in Kolkata. We run shelters, a school for girls, health camps and evening classes in the city's slums and in rural West Bengal.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="donate.html">Donate<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#reports">Read our reports</a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <nav class="subnav" aria-label="On this page">
+    <div class="wrap"><ul>
+      <li><a href="#profile">Who we are</a></li>
+      <li><a href="#history">History</a></li>
+      <li><a href="#mission">Vision and mission</a></li>
+      <li><a href="#secretary">From the secretary</a></li>
+      <li><a href="#governing-body">Governing body</a></li>
+      <li><a href="#reports">Reports</a></li>
+      <li><a href="#registrations">Registrations</a></li>
+      <li><a href="#partners">Partners</a></li>
+    </ul></div>
+  </nav>
+
+  <section class="section" id="profile" aria-labelledby="profile-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-6 stack-5">
+          <h2 id="profile-h">Who we are</h2>
+          <p class="lede">Maya Foundation was formed in 2001 by people from different walks of life who wanted to stand beside those society leaves behind: elderly people, pregnant women, children without parents and families in Kolkata's slums.</p>
+          <p>We believe that bringing health care and education to every corner of an unequal society builds integration and harmony. For our first ten years we ran only on gifts from individual donors. Since 2011 we have also worked with grants from organisations and government agencies.</p>
+          <p>We are registered under the West Bengal Societies Registration Act and listed with NITI Aayog's NGO Darpan, and gifts to us are tax-exempt under Section 80G.</p>
+        </div>
+        <div class="frame frame--photo span-5 start-8" style="--ratio: 120%"><img class="frame__img" src="img/about/staff.jpg" alt="Maya Foundation staff in maroon aprons and caps lined up for a group photo" width="1280" height="854" loading="lazy" data-source="client" data-subject="Maya Foundation staff" style="object-position: 30% 50%"></div>
+      </div>
+      <ol class="areas" aria-label="Our four areas of work">
+        <li><figure class="area__pic"><img src="img/about/area-health.jpg" alt="Older women and men with eye patches after cataract operations, with the medical team" width="960" height="650" loading="lazy" data-source="client"></figure><h3>Social health improvement</h3><p>Free check-up camps and eye operations, and rallies, workshops and seminars on thalassaemia, cancer, HIV and nutrition.</p></li>
+        <li><figure class="area__pic"><img src="img/about/area-school.jpg" alt="Girls at the Bijoygarh residential school holding up their drawings with staff" width="800" height="535" loading="lazy" data-source="client"></figure><h3>Children's education</h3><p>A residential school for girls, cooked mid-day meals for government schools and evening classes at Nabadisha.</p></li>
+        <li><figure class="area__pic"><img src="img/about/area-women.jpg" alt="Women holding printed cloth and bags at a skills programme" width="600" height="400" loading="lazy" data-source="client"></figure><h3>Women's empowerment</h3><p>Beautician, farming and craft courses, certified by Mera Yuva Bharat (formerly Nehru Yuva Kendra), that help women earn a living.</p></li>
+        <li><figure class="area__pic"><img src="img/about/area-shelter.jpg" alt="Residents and staff outside Ramprasad Awas, a shelter for urban homeless people" width="800" height="535" loading="lazy" data-source="client"></figure><h3>Social bonding</h3><p>Shelters for homeless people, run with Kolkata's municipalities and the state government.</p></li>
+      </ol>
+      <div class="section-head values-head"><h2 id="values-h">Guided by four values</h2></div>
+      <ul class="values" aria-labelledby="values-h">
+        <li><img src="img/about/val-nurture.jpg" alt="A girl at the Bijoygarh school colouring a drawing at her desk" width="800" height="535" loading="lazy" data-source="client" style="object-position: 40% 50%"><b aria-hidden="true">N</b><div><h3>Nurture</h3><p>For the present and the future</p></div></li>
+        <li><img src="img/about/val-strengthen.jpg" alt="Children racing across a school sports field" width="900" height="675" loading="lazy" data-source="client" style="object-position: 55% 60%"><b aria-hidden="true">S</b><div><h3>Strengthen</h3><p>Body as well as the brain</p></div></li>
+        <li><img src="img/about/val-respect.jpg" alt="An elderly resident with staff at the shelter for homeless women" width="600" height="400" loading="lazy" data-source="client" style="object-position: 0% 30%"><b aria-hidden="true">R</b><div><h3>Respect</h3><p>For oneself and others</p></div></li>
+        <li><img src="img/about/val-supplies.jpg" alt="Clothes and supplies laid out on tables under the banner of our Ashray shelter in Kulti, ready to hand out, 2024" width="1200" height="756" loading="lazy" data-source="client"><b aria-hidden="true">A</b><div><h3>Accountability</h3><p>In words and in work</p></div></li>
+      </ul>
+      <div class="section-head--split gallery-head"><div><h2 id="gallery-h">Inside our centres</h2><p>Shelters, schools and camps across Kolkata and West Bengal.</p></div><a class="link" href="stories.html">Read their stories</a></div>
+      <ul class="gallery" aria-labelledby="gallery-h">
+        <li><figure><img src="img/about/gal-kalighat.jpg" alt="Children with school kits at the Kalighat shelter for urban homeless people" width="800" height="535" loading="lazy" data-source="client"><figcaption>Kalighat shelter, Kolkata</figcaption></figure></li>
+        <li><figure><img src="img/about/gal-celebration.jpg" alt="Girls in yellow saris at a celebration at the shelter for homeless women" width="800" height="535" loading="lazy" data-source="client"><figcaption>A celebration at the women's shelter</figcaption></figure></li>
+        <li><figure><img src="img/about/gal-meal.jpg" alt="Residents sharing a meal on the floor at the Ashray shelter in Kulti" width="800" height="535" loading="lazy" data-source="client"><figcaption>Dinner at Ashray, Kulti</figcaption></figure></li>
+        <li><figure><img src="img/about/gal-dresses.jpg" alt="Young girls holding new dresses at a Samagra Shiksha Mission event" width="1040" height="780" loading="lazy" data-source="client"><figcaption>New clothes with Samagra Shiksha</figcaption></figure></li>
+        <li><figure><img src="img/about/gal-eyes.jpg" alt="Patients resting with eye patches after cataract surgery" width="1280" height="645" loading="lazy" data-source="client"><figcaption>After eye operations, 2024</figcaption></figure></li>
+        <li><figure><img src="img/about/gal-women.jpg" alt="Women residents seated together at the shelter for homeless women" width="910" height="608" loading="lazy" data-source="client"><figcaption>The shelter for homeless women</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="history" aria-labelledby="history-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-4 section-head"><h2 id="history-h">From Kolkata's slums to rural Bengal</h2><p>Twenty-five years of work, from a group of volunteers to a society that runs shelters across the state.</p></div>
+        <ol class="tl span-7 start-6">
+          <li><span class="tl__year">2001</span><div><h3>Founded and registered</h3><p>A group of volunteers forms Maya Foundation and registers it under the West Bengal Societies Registration Act (S/1L/8159).</p></div></li>
+          <li><span class="tl__year">2001–11</span><div><h3>Ten years on individual gifts</h3><p>Health, literacy and community work in the slums of suburban Kolkata and in West Midnapore district, paid for only by individual donors.</p></div></li>
+          <li><span class="tl__year">2011</span><div><h3>The first grants</h3><p>Organisations and government agencies begin to fund our programmes.</p></div></li>
+          <li><span class="tl__year">2017</span><div><h3>Listed on NGO Darpan</h3><p>Registered with NITI Aayog's NGO Darpan, unique ID WB/2017/0120309.</p></div></li>
+          <li><span class="tl__year">2020</span><div><h3>Cyclone Amphan relief</h3><p>Food, tarpaulins and medicine for families in South 24 Parganas after the cyclone.</p><img class="tl__pic" src="img/about/tl-amphan.jpg" alt="A truck loaded with rice and supplies for Cyclone Amphan relief" width="960" height="701" loading="lazy" data-source="client"></div></li>
+          <li><span class="tl__year">2023–24</span><div><h3>Seven shelters for the urban homeless</h3><p>A new executive committee takes over. We run seven shelters under DAY-NULM and two more for the state's Department of Women and Child Development and Social Welfare.</p><img class="tl__pic" src="img/about/tl-shelter.jpg" alt="Residents gathered outside a shelter building in Kalyani" width="800" height="535" loading="lazy" data-source="client"></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse vm-band" id="mission" aria-labelledby="mission-h">
+    <img class="vm-band__bg" src="img/about/mission-band.jpg" srcset="img/about/mission-band-1000.jpg 1000w, img/about/mission-band.jpg 1600w" sizes="100vw" alt="" width="1600" height="900" loading="lazy" data-source="client">
+    <div class="wrap stack-7">
+      <h2 id="mission-h">What we work towards</h2>
+      <div class="vm">
+        <div><h3>Our vision</h3><p>Attainment of a vibrant and inclusive social order, wherein communities irrespective of caste, creed, colour, gender and socio-economic status enjoy the highest level of human dignity, universal brotherhood and empowered life.</p></div>
+        <div><h3>Our mission</h3><p>Continuous striving towards enhancement in quality of life, particularly of women, adolescents and children from marginalised and vulnerable sections of society, through health care, education and livelihood opportunities, ensuring sustainable development, empowerment and social equity.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="secretary" aria-labelledby="secretary-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-4">
+          <figure class="portrait"><img src="img/secretary.jpg" alt="Dr Pallab Gangopadhyay, Secretary of Maya Foundation" width="600" height="750" loading="lazy" data-source="client" data-subject="the secretary"><figcaption><b>Dr Pallab Gangopadhyay</b><span>Secretary</span></figcaption></figure>
+        </div>
+        <div class="letter span-7 start-6">
+          <h2 id="secretary-h">From the secretary</h2>
+          <blockquote><p>“My heart goes out to the efficient and brave officers and staff of Maya Foundation, without whom we would be nowhere.”</p></blockquote>
+          <p>Dear friends,</p>
+          <p>The year 2023–24 has been an eventful one for all of us at Maya Foundation. With the new executive committee, I am happy and honoured to take on the responsibility of secretary. Our years of experience and achievement will lead the way as we take up new challenges.</p>
+          <p>Our flagship work, running shelters for the urban homeless under DAY-NULM, is at its peak, with seven shelters in the care of our devoted staff. Two more shelters, one for men and one for women, run for the state's Department of Women and Child Development and Social Welfare. The quality audit team of Presidency University, under SUDA, inspected our shelters and commented favourably on how they are run, and many new municipalities have asked us to run theirs.</p>
+          <details>
+            <summary>Read the full letter</summary>
+            <p>In social health, our rallies, workshops, seminars and camps raise awareness of thalassaemia, cancer, AIDS and malnutrition, and improve general health and hygiene. Marginalised children and their mothers look forward to this work.</p>
+            <p>Our close work with Samagra Shiksha Abhiyan has given rich results: we run a hostel for poor and deprived girls in Bijoygarh, Jadavpur, and supply cooked mid-day meals to over forty schools, which keeps attendance up and dropouts falling. Alongside this we teach children in evening classes under Nabadisha, supported by Kolkata Police.</p>
+            <p>We believe in collaboration. We work closely with agencies, institutes, NGOs and other partners in the city and the villages, and all of us have grown together towards our mission of sustainable development.</p>
+            <p>Students and young professionals choose to spend time with us as interns, and institutes in Kolkata and Pune sponsor students for internships here.</p>
+            <p>Maya Foundation dares to dream. Our officers and staff are ready to move into new work in women's health care, literacy, child labour and the rehabilitation of victims of social injustice.</p>
+            <p>I am deeply grateful to our well-wishers, sponsors, friends and benefactors for their unwavering support, and to my predecessor, Smt Minakshi Gangopadhyay, whose devotion carried Maya Foundation from its birth to where it stands today.</p>
+          </details>
+          <p class="sign">Dr Pallab Gangopadhyay<br><small>Secretary, Maya Foundation</small></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="governing-body" aria-labelledby="gb-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="gb-h">Governing body, 2024–25</h2><p>The nine members who oversee our work and accounts.</p></div>
+      <ul class="people">
+        <li class="person person--lead" tabindex="0"><span class="person__mono" aria-hidden="true">SB</span><div><h3>Subhash Bera</h3><p>President</p></div><dl class="person__more"><div><dt>Designation</dt><dd>President</dd></div><div><dt>Occupation</dt><dd>Businessman</dd></div><div><dt>Address</dt><dd>155 Raja Dinendra Street, Kolkata 700004</dd></div><div><dt>Mobile</dt><dd><a href="tel:+919830065400">98300 65400</a></dd></div></dl></li>
+        <li class="person" tabindex="0"><span class="person__mono" aria-hidden="true">BC</span><div><h3>Biswanath Chatterjee</h3><p>Vice President</p></div><dl class="person__more"><div><dt>Designation</dt><dd>Vice President</dd></div><div><dt>Occupation</dt><dd>Social activist</dd></div><div><dt>Address</dt><dd>1/8/6 Krittibas Mukherjee Road, Kolkata 700067</dd></div><div><dt>Mobile</dt><dd><a href="tel:+919339010481">93390 10481</a></dd></div></dl></li>
+        <li class="person" tabindex="0"><span class="person__mono" aria-hidden="true">SD</span><div><h3>Samir Dutta</h3><p>Vice President</p></div><dl class="person__more"><div><dt>Designation</dt><dd>Vice President</dd></div><div><dt>Occupation</dt><dd>Social activist</dd></div><div><dt>Address</dt><dd>2/1/6 Ariff Road, Kolkata 700067</dd></div><div><dt>Mobile</dt><dd><a href="tel:+919874162845">98741 62845</a></dd></div></dl></li>
+        <li class="person person--lead" tabindex="0"><span class="person__mono" aria-hidden="true">PG</span><div><h3>Dr Pallab Gangopadhyay</h3><p>Secretary</p></div><dl class="person__more"><div><dt>Designation</dt><dd>Secretary</dd></div><div><dt>Occupation</dt><dd>Doctor</dd></div><div><dt>Address</dt><dd>242/1B Arvind Tower, A.P.C. Road, Kolkata 700004</dd></div><div><dt>Mobile</dt><dd><a href="tel:+917595057591">75950 57591</a></dd></div></dl></li>
+        <li class="person" tabindex="0"><span class="person__mono" aria-hidden="true">UR</span><div><h3>Uttam Ray</h3><p>Assistant Secretary</p></div><dl class="person__more"><div><dt>Designation</dt><dd>Assistant Secretary</dd></div><div><dt>Occupation</dt><dd>Advocate</dd></div><div><dt>Address</dt><dd>62 Buro Shibtala Main Road, Kolkata 700038</dd></div><div><dt>Mobile</dt><dd><a href="tel:+919830022857">98300 22857</a></dd></div></dl></li>
+        <li class="person" tabindex="0"><span class="person__mono" aria-hidden="true">BC</span><div><h3>Biswajit Chakraborty</h3><p>Treasurer</p></div><dl class="person__more"><div><dt>Designation</dt><dd>Treasurer</dd></div><div><dt>Occupation</dt><dd>Private-sector professional</dd></div><div><dt>Address</dt><dd>31B Pulin Khatick, P.S. Tangra, Kolkata 700015</dd></div><div><dt>Mobile</dt><dd><a href="tel:+919830308016">98303 08016</a></dd></div></dl></li>
+        <li class="person" tabindex="0"><span class="person__mono" aria-hidden="true">SG</span><div><h3>Suryasish Gupta</h3><p>Member</p></div><dl class="person__more"><div><dt>Designation</dt><dd>Member</dd></div><div><dt>Occupation</dt><dd>Social activist</dd></div><div><dt>Address</dt><dd>7 Chowringhee Square, Kolkata 700069</dd></div><div><dt>Mobile</dt><dd><a href="tel:+919830203783">98302 03783</a></dd></div></dl></li>
+        <li class="person" tabindex="0"><span class="person__mono" aria-hidden="true">AP</span><div><h3>Asish Kumar Paul</h3><p>Member</p></div><dl class="person__more"><div><dt>Designation</dt><dd>Member</dd></div><div><dt>Occupation</dt><dd>Banker</dd></div><div><dt>Address</dt><dd>18/30 Gouri Bari Lane (Arohi Club), Kolkata 700004</dd></div><div><dt>Mobile</dt><dd><a href="tel:+919831693628">98316 93628</a></dd></div></dl></li>
+        <li class="person" tabindex="0"><span class="person__mono" aria-hidden="true">AS</span><div><h3>Asish Kumar Sen</h3><p>Member</p></div><dl class="person__more"><div><dt>Designation</dt><dd>Member</dd></div><div><dt>Occupation</dt><dd>Social activist</dd></div><div><dt>Address</dt><dd>242/1B Arvind Tower, 4th Floor, A.P.C. Road, Kolkata 700004</dd></div><div><dt>Mobile</dt><dd><a href="tel:+919903615432">99036 15432</a></dd></div></dl></li>
+      </ul>
+
+      <div class="org" id="team">
+        <div class="section-head"><h2 id="org-h">How we are organised</h2><p>The executive committee works through the secretary and the treasurer. Each programme has its own supervisor and team.</p></div>
+        <!-- the 2024-25 organogram, rebuilt as text: the committee over the secretary and the treasurer; ten programme heads
+             report to the secretary and the senior accountant to the treasurer; each head's team under its card -->
+        <div class="org__tree">
+          <p class="org__node org__node--top">Executive committee</p>
+          <div class="org__branches">
+            <div class="org__branch">
+              <p class="org__node">Secretary</p>
+              <ul class="org__units" aria-label="Ten programme heads who report to the secretary">
+                <li><p class="org__head">Supervisor</p><h3>Rural biotechnology programme</h3><p class="org__note">For Scheduled Tribe communities</p><p class="org__team"><span>Team</span>Village trainers and pranibandhu (animal health workers)</p></li>
+                <li><p class="org__head">Warden</p><h3>Residential school for girls</h3><p class="org__note">With Samagra Shiksha, Kolkata</p><p class="org__team"><span>Team</span>House mothers, teaching, non-teaching and other residential staff</p></li>
+                <li><p class="org__head">Supervisor</p><h3>Mid-day meals, kitchen 1</h3><p class="org__note">With Samagra Shiksha, Kolkata</p><p class="org__team"><span>Team</span>Floor manager and service staff</p></li>
+                <li><p class="org__head">Supervisor</p><h3>Mid-day meals, kitchen 2</h3><p class="org__note">With Samagra Shiksha, Kolkata</p><p class="org__team"><span>Team</span>Cooks and service staff</p></li>
+                <li><p class="org__head">Supervisor</p><h3>Shelter for homeless women</h3><p class="org__note">With the Women and Child Development and Social Welfare Department</p><p class="org__team"><span>Team</span>Security staff and floor cleaners</p></li>
+                <li><p class="org__head">Supervisor</p><h3>Shelter for homeless men</h3><p class="org__note">With the Women and Child Development and Social Welfare Department</p><p class="org__team"><span>Team</span>Security staff and floor cleaners</p></li>
+                <li><p class="org__head">Manager</p><h3>Shelters under DAY-NULM</h3><p class="org__note">With Kolkata Municipal Corporation</p><p class="org__team"><span>Team</span>Caregivers and floor cleaners</p></li>
+                <li><p class="org__head">Supervisor</p><h3>Nabadisha</h3><p class="org__note">With Kolkata Police</p><p class="org__team"><span>Team</span>Teachers, para-teachers and a vocational teacher</p></li>
+                <li><p class="org__head">Supervisor</p><h3>Health camps</h3><p class="org__note">For Nabadisha children and general camps</p><p class="org__team"><span>Team</span>Doctors, paramedical staff and assistants</p></li>
+                <li><p class="org__head">Supervisor</p><h3>Mayar Khela</h3><p class="org__note">Culture and skills for women and girls</p><p class="org__team"><span>Team</span>Teachers of drawing, dance, drama, song and music, and a beautician</p></li>
+              </ul>
+            </div>
+            <div class="org__branch org__branch--acc">
+              <p class="org__node">Treasurer</p>
+              <ul class="org__units" aria-label="Accounts, under the treasurer">
+                <li><p class="org__head">Senior accountant</p><h3>Accounts</h3><p class="org__note">Books, receipts and audit</p><p class="org__team"><span>Team</span>Assistant accountant</p></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reports" aria-labelledby="reports-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="reports-h">Reports and accounts</h2><p>Every year's annual report and audited accounts, as PDFs.</p></div>
+      <div class="grid grid--top">
+        <div class="span-6">
+          <h3 class="docs__label">Annual reports</h3>
+          <ul class="docs">
+            <li><a href="pdf/Annual_Report24-25.pdf" download><b>2024–25</b><small>PDF</small><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg><span class="sr-only"> annual report</span></a></li>
+            <li><a href="pdf/Annual_Report23-24.pdf" download><b>2023–24</b><small>PDF</small><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg><span class="sr-only"> annual report</span></a></li>
+            <li><a href="pdf/Annual_Report22-23.pdf" download><b>2022–23</b><small>PDF</small><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg><span class="sr-only"> annual report</span></a></li>
+            <li><a href="pdf/Annual_Report21-22.pdf" download><b>2021–22</b><small>PDF</small><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg><span class="sr-only"> annual report</span></a></li>
+            <li><a href="pdf/Annual_Report20-21.pdf" download><b>2020–21</b><small>PDF</small><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg><span class="sr-only"> annual report</span></a></li>
+            <li><a href="pdf/Annual_Report19-20.pdf" download><b>2019–20</b><small>PDF</small><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg><span class="sr-only"> annual report</span></a></li>
+            <li><a href="pdf/Annual_Report18-19.pdf" download><b>2018–19</b><small>PDF</small><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg><span class="sr-only"> annual report</span></a></li>
+            <li><a href="pdf/Annual_Report17-18.pdf" download><b>2017–18</b><small>PDF</small><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg><span class="sr-only"> annual report</span></a></li>
+          </ul>
+        </div>
+        <div class="span-6" id="audit">
+          <h3 class="docs__label">Audit reports</h3>
+          <ul class="docs">
+            <li><a href="pdf/auditreport2024-25.pdf" download><b>2024–25</b><small>PDF</small><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg><span class="sr-only"> audit report</span></a></li>
+            <li><a href="pdf/auditreport2022-23.pdf" download><b>2022–23</b><small>PDF</small><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg><span class="sr-only"> audit report</span></a></li>
+            <li><a href="pdf/auditreport2020-21.pdf" download><b>2020–21</b><small>PDF</small><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg><span class="sr-only"> audit report</span></a></li>
+            <li><a href="pdf/auditreport2019-20.pdf" download><b>2019–20</b><small>PDF</small><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg><span class="sr-only"> audit report</span></a></li>
+            <li><a href="pdf/auditreport2018-19.pdf" download><b>2018–19</b><small>PDF</small><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg><span class="sr-only"> audit report</span></a></li>
+            <li><a href="pdf/auditreport2017-18.pdf" download><b>2017–18</b><small>PDF</small><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg><span class="sr-only"> audit report</span></a></li>
+            <li><a href="pdf/auditreport2016-17.pdf" download><b>2016–17</b><small>PDF</small><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg><span class="sr-only"> audit report</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-terracotta" id="registrations" aria-labelledby="regs-h">
+    <div class="wrap stack-7">
+      <div class="section-head"><h2 id="regs-h">Registered and audited</h2><p>The registrations behind every gift and receipt.</p></div>
+      <dl class="regs">
+        <div><dt>Society registration</dt><dd>S/1L/8159<span>West Bengal Societies Registration Act XXVI of 1961, 2001–02</span></dd></div>
+        <div><dt>NGO Darpan, NITI Aayog</dt><dd>WB/2017/0120309<span>Government of India's register of voluntary organisations</span></dd></div>
+        <div><dt>Income Tax Act, 1961</dt><dd>80G(5)(vi)<span>Gifts to Maya Foundation are tax-exempt</span></dd></div>
+        <div><dt>Income Tax Act, 1961</dt><dd>Section 12AA<span>Registered as a charitable institution</span></dd></div>
+        <div><dt>GuideStar India</dt><dd>GSN 4892<span>Listed on India's NGO transparency register</span></dd></div>
+        <div><dt>Empanelled with</dt><dd>WB State Urban Livelihood Mission<span>To run shelters for the urban homeless</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="partners" aria-labelledby="partners-h">
+    <div class="wrap stack-7">
+      <div class="section-head"><h2 id="partners-h">Partners and supporters</h2><p>We could not do this work alone. Our thanks to every department, institution and company that works with us.</p></div>
+      <ul class="pt-pics">
+        <li><figure><img src="img/about/pt-police.jpg" alt="Nabadisha students receiving certificates with Kolkata Police officers" width="600" height="400" loading="lazy" data-source="client"><figcaption><b>Kolkata Police</b> Nabadisha evening classes</figcaption></figure></li>
+        <li><figure><img src="img/about/pt-ssm.jpg" alt="Children and staff with a Samagra Shiksha Mission banner outside a school" width="600" height="400" loading="lazy" data-source="client"><figcaption><b>Samagra Shiksha</b> The school for girls and mid-day meals</figcaption></figure></li>
+        <li><figure><img src="img/about/pt-fair.jpg" alt="Women staff and volunteers at a vocational training stall" width="600" height="400" loading="lazy" data-source="client"><figcaption><b>Mera Yuva Bharat</b> Skills courses for women</figcaption></figure></li>
+      </ul>
+      <div class="partners">
+        <div><h3>Government</h3><ul><li>Government of West Bengal</li><li>Kolkata Municipal Corporation</li><li>Kolkata Police</li><li>Samagra Shiksha Mission</li><li>Mera Yuva Bharat (formerly Nehru Yuva Kendra)</li><li>Suri Municipality</li><li>Government schools of North Kolkata</li></ul></div>
+        <div><h3>Health and banking</h3><ul><li>Indian Medical Association</li><li>Sterling Hospitals</li><li>State Bank of India</li><li>Bank of Baroda</li><li>Indian Bank</li></ul></div>
+        <div><h3>Clubs, trusts and schools</h3><ul><li>Lions Club</li><li>The Rotary Club of Calcutta</li><li>Concern for Calcutta</li><li>Mahasweta Devi Charitable Trust</li><li>Bengal Social Service League</li><li>The Calcutta Foundation</li><li>La Martiniere for Boys</li></ul></div>
+        <div><h3>Companies</h3><ul><li>Serum Group</li><li>Dabur India</li><li>Mio Amore</li><li>Raja Biscuits</li><li>Kathleen</li><li>Karukrit</li></ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse site-footer" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta give-strip">
+      <div class="give-strip__head">
+        <h2 id="close-h">Give where it's needed most</h2>
+        <p>Donations are tax-exempt under Section 80G. You get the receipt by email.</p>
+      </div>
+      <!-- no script: one click sends donate.html?freq=once|monthly&amount=500..5000 (the pressed button's value), where the payment is made -->
+      <form class="give" action="donate.html" method="get">
+        <fieldset>
+          <legend>How often</legend>
+          <input type="radio" name="freq" id="g-once" value="once" checked><label for="g-once"><span>Once</span></label>
+          <input type="radio" name="freq" id="g-monthly" value="monthly"><label for="g-monthly"><span>Monthly</span></label>
+        </fieldset>
+        <fieldset class="give__amounts">
+          <legend>Amount</legend>
+          <button class="give__amt" type="submit" name="amount" value="500">Donate ₹500</button><button class="give__amt" type="submit" name="amount" value="1000">Donate ₹1,000</button><button class="give__amt" type="submit" name="amount" value="2000">Donate ₹2,000</button><button class="give__amt" type="submit" name="amount" value="5000">Donate ₹5,000</button>
+        </fieldset>
+        <p><a class="link" href="donate.html">Give another amount</a></p>
+      </form>
+    </div>
+    <div class="closing__links">
+      <div class="grid site-footer__grid">
+        <div class="span-4 site-footer__brand">
+          <a class="footer__mark" href="index.html"><img class="logo-tile" src="img/mark.png" alt="" width="94" height="77" loading="lazy">Maya Foundation</a>
+          <p>A registered society in Kolkata since 2001, running shelters, a girls' school and health camps across West Bengal.</p>
+          <!-- shortcut: mailto stand-in until the newsletter service is chosen; swap action for its form address -->
+          <form class="form" id="news" action="mailto:news@mayafoundation.example" method="post" enctype="text/plain" data-endpoint="" novalidate>
+            <div class="field"><label for="n-email">One story a month from our centres</label>
+              <input id="n-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="n-email-err">
+              <p class="field__error" id="n-email-err" hidden>Write an email address with an @, like name@gmail.com.</p></div>
+            <div class="btn-row"><button class="btn btn--secondary" type="submit">Subscribe</button></div>
+            <p class="form__status" role="status" data-form-status></p>
+          </form>
+        </div>
+        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="about.html#profile">Who we are</a></li><li><a href="about.html#governing-body">Governing body</a></li><li><a href="about.html#reports">Annual reports</a></li><li><a href="about.html#partners">Partners</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>What we do</h3><ul><li><a href="programmes.html#shelters">Shelters</a></li><li><a href="programmes.html#school">School for girls</a></li><li><a href="programmes.html#health">Health camps</a></li><li><a href="stories.html">Stories</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Get involved</h3><ul><li><a href="donate.html">Donate</a></li><li><a href="get-involved.html#volunteer">Volunteer</a></li><li><a href="get-involved.html#intern">Internships</a></li><li><a href="contact.html">Contact us</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Reach us</h3><ul><li>Adhar Chandra Das Lane, Kolkata</li><li><a href="tel:+919230810206">+91 92308 10206</a></li><li><a href="https://www.facebook.com/mayafoundation.net/">Facebook</a></li><li><a href="https://www.instagram.com/mayafoundation_ngo/">Instagram</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Maya Foundation &middot; Society reg. S/1L/8159 &middot; NGO Darpan WB/2017/0120309</span>
+        <span><a href="privacy.html">Privacy</a> &nbsp; <a href="terms.html">Terms</a> &nbsp; <a href="refund.html">Refunds</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar ground-inverse" aria-label="Quick actions">
+  <a class="btn btn--primary" href="donate.html">Donate</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="bits.js?v=3"></script>
+<script type="module" src="subnav.js?v=3"></script>
+</body>
+</html>

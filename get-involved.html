@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><!-- demo only: remove on every page at launch (LAUNCH.md) -->
+<title>Volunteer, intern or celebrate with us in Kolkata | Maya Foundation</title>
+<meta name="description" content="Volunteer at Maya Foundation's centres in Kolkata, intern with our field teams, celebrate a day at a shelter, give books and clothes, or partner with us. Apply online.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Get involved | Maya Foundation">
+<meta property="og:description" content="Volunteer, intern, celebrate a day at a shelter or give in kind. Apply online.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<meta name="theme-color" content="#0e4b50">
+<!-- <link rel="canonical" href="https://mayafoundation.net/get-involved.html"> once the new site is live on the domain -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="get-involved">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&family=Hanken+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="site.css?v=22">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<!-- page CSS: the shorter photo hero and the on-this-page bar (as on Stories), a photograph beside each way to help, the
+     four steps of volunteering, the sand band for internships, the terracotta band for celebrations, the application form -->
+<style>
+  .hero--page .hero__bg { --ly-pos: 40% 30%; }
+
+  main > section[id] { scroll-margin-top: calc(var(--nav) + 64px); }
+
+  /* a framed photograph */
+  .pic { position: relative; overflow: hidden; margin: 0; border-radius: var(--r-lg); background: var(--p-surface); aspect-ratio: 4 / 3;
+    box-shadow: 0 0 0 1px rgb(43 33 24 / .1), 0 24px 48px -28px rgb(43 33 24 / .6); }
+  .pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 700ms cubic-bezier(.2, .8, .2, 1); }
+  .pic:hover img { transform: scale(1.03); }
+  .way .grid { align-items: center; }
+
+  /* what volunteers do, and the areas interns work in: chips */
+  :where(.chips, .ticks, .contacts) { margin: 0; }   /* zero specificity, so a stack's spacing still applies */
+  .chips { display: flex; flex-wrap: wrap; gap: var(--s-2); padding: 0; list-style: none; }
+  .chips li { padding: 6px 14px; border-radius: 999px; background: #f9f3e9; box-shadow: inset 0 0 0 1px rgb(43 33 24 / .12); font-size: var(--t-small); }
+  .ground-sand .chips li { background: #f7f1e6; }
+
+  /* how volunteering works: four numbered steps on cards */
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); margin: var(--s-8) 0 0; padding: 0; list-style: none; counter-reset: step; }
+  .steps li { display: grid; gap: var(--s-2); align-content: start; padding: var(--s-5); border-radius: var(--r-lg); background: #f9f3e9;
+    box-shadow: 0 0 0 1px rgb(43 33 24 / .08), 0 24px 48px -36px rgb(43 33 24 / .55); counter-increment: step; }
+  .steps li::before { content: counter(step, decimal-leading-zero); font: var(--display-weight) 44px/1 var(--font-display); letter-spacing: var(--display-tracking-xl); color: #a6432d; }
+  .steps h3 { font: var(--display-weight) 22px/1.25 var(--font-display); letter-spacing: var(--display-tracking); }
+  .steps p { font-size: var(--t-small); }
+
+  /* internships: what we ask and what we offer, side by side */
+  .ground-sand { background: #ebe2d2; }
+  .terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); margin-top: var(--s-6); }
+  .terms > div { padding: var(--s-5); border-radius: var(--r-lg); background: #f7f1e6; box-shadow: 0 0 0 1px rgb(43 33 24 / .08); }
+  .terms h3 { margin-bottom: var(--s-3); font: var(--display-weight) 22px/1.25 var(--font-display); }
+  .ticks { display: grid; gap: var(--s-3); padding: 0; list-style: none; font-size: var(--t-small); }
+  .ticks li { position: relative; padding-left: var(--s-6); }
+  .ticks li::before { content: ""; position: absolute; left: 0; top: .45em; width: 14px; height: 8px; border-left: 2px solid #a6432d; border-bottom: 2px solid #a6432d; rotate: -45deg; }
+  .ground-terracotta .ticks li::before { border-color: var(--p-accent); }
+
+  .ground-terracotta .btn--primary { --action: var(--p-accent); --action-ink: var(--p-accent-ink); }
+  .ground-terracotta .pic { box-shadow: 0 30px 60px -30px rgb(20 10 5 / .7); }   /* level and unframed, like the other photos */
+
+  /* give in kind: a side card for monthly giving */
+  .aside-card { display: grid; gap: var(--s-3); margin-top: var(--s-6); padding: var(--s-5); border-radius: var(--r-lg); background: #f9f3e9;
+    box-shadow: 0 0 0 1px rgb(43 33 24 / .08), 0 24px 48px -36px rgb(43 33 24 / .55); }
+  .aside-card h3 { font: var(--display-weight) 22px/1.25 var(--font-display); }
+  .names { font-size: var(--t-small); color: var(--p-muted); }
+
+  /* the application: words and contacts on the left, the form on a card on the right */
+  .apply-card { padding: clamp(20px, 3vw, 40px); border-radius: var(--r-lg); background: #f9f3e9; box-shadow: 0 0 0 1px rgb(43 33 24 / .08), 0 30px 60px -40px rgb(43 33 24 / .55); }
+  .apply-card .form { row-gap: var(--s-5); }
+  .apply-card .field :is(input, select, textarea) { background: #fdf8f0; }
+  .apply-card fieldset { display: grid; gap: var(--s-3); margin: 0; padding: 0; border: 0; min-width: 0; }
+  .apply-card legend { margin-bottom: var(--s-3); padding: 0; font-size: var(--t-small); font-weight: 500; }
+  .hint { font-size: var(--t-label); font-weight: 400; color: var(--p-muted); }
+  /* chip choices: the native box is hidden but still takes focus and clicks through its label */
+  .picks { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .picks input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .picks label { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 40px; padding: 0 var(--s-4); border-radius: 999px; cursor: pointer;
+    background: #fdf8f0; box-shadow: inset 0 0 0 1px var(--line-strong); font-size: var(--t-small); font-weight: 400; transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease; }
+  .picks label:hover { box-shadow: inset 0 0 0 1px var(--p-ink); }
+  .picks input:checked + label { background: #0e4b50; color: #fbf5ec; box-shadow: none; }
+  .picks input:checked + label::before { content: ""; width: 10px; height: 6px; margin-top: -3px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; rotate: -45deg; }
+  .picks input:focus-visible + label { outline: 2px solid var(--p-action); outline-offset: 2px; }
+  .consent { display: grid; grid-template-columns: 20px 1fr; gap: var(--s-3); align-items: start; font-size: var(--t-small); font-weight: 400; }
+  .consent input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: #0e4b50; }
+  .contacts { display: grid; gap: var(--s-2); padding: 0; list-style: none; }
+  .apply-card .btn--primary { --action: #0e4b50; --action-ink: #fbf5ec; }   /* a teal send button: marigold is kept for giving */
+
+  @media (max-width: 1023px) {
+    .way .pic { margin-top: var(--s-6); }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .apply-card { margin-top: var(--s-6); }
+  }
+  @media (max-width: 639px) {
+    .steps, .terms { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { .pic img, .picks label { transition: none; } .pic:hover img { transform: none; } }
+</style>
+
+
+</head>
+<body>
+<!-- kind: service (site-kind other), a Kolkata charity's get-involved page. deal: palette A "Bengal warm" (teal, terracotta for the
+     one celebrations band, marigold for giving only, bone page with one sand band), Newsreader + Hanken Grotesk, the photo hero
+     of Stories, nav-centre with the tone bar, the giving footer. No dealt moment: the application form is the page's job. -->
+<header class="nav nav--centre nav--tone site-nav">
+  <div class="nav__top">
+    <div class="wrap nav__top-in">
+      <p class="nav__note"><span class="dot" aria-hidden="true"></span>Donations are tax-exempt under Section 80G</p>
+      <ul class="nav__contact" aria-label="Contact">
+        <li><a href="tel:+919230810206">+91 92308 10206</a></li>
+        <li><a href="mailto:mayacharity@gmail.com">mayacharity@gmail.com</a></li>
+        <li><a href="https://www.facebook.com/mayafoundation.net/">Facebook</a></li>
+        <li><a href="https://www.instagram.com/mayafoundation_ngo/">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="index.html"><img src="img/mark.png" alt="" width="94" height="77">Maya Foundation</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="about.html">About <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Who we are</p>
+              <a href="about.html#profile">Profile<span>Registered in Kolkata in 2001</span></a>
+              <a href="about.html#history">History<span>From Kolkata's slums to rural Bengal</span></a>
+              <a href="about.html#mission">Vision and mission<span>What we work towards</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">People</p>
+              <a href="about.html#secretary">From the secretary<span>This year's letter</span></a>
+              <a href="about.html#governing-body">Governing body<span>Our elected committee</span></a>
+              <a href="about.html#team">Organisation chart<span>Who runs each programme</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Accountability</p>
+              <a href="about.html#reports">Annual reports<span>Every year from 2017</span></a>
+              <a href="about.html#audit">Audit reports<span>Our audited accounts</span></a>
+              <a href="about.html#partners">Partners and donors<span>Who we work with</span></a>
+            </div>
+            <a class="menu-card span-3" href="about.html#registrations">
+              <div class="panel"><img class="frame__img" src="img/menu-about.jpg" alt="Residents and staff of our shelter for homeless women with their banners on a Kolkata street" width="800" height="480" loading="lazy" data-source="client" data-subject="staff on an enrolment drive"></div>
+              <span class="t-card">Registered and audited</span>
+              <span class="t-small muted">80G, 12AA and NGO Darpan</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item">
+        <a class="nav__link" href="programmes.html">What we do <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Programmes</p>
+              <a href="programmes.html#shelters">Shelters<span>Beds, meals and health checks</span></a>
+              <a href="programmes.html#school">School for girls<span>100 girls live and study</span></a>
+              <a href="programmes.html#nabadisha">Nabadisha centre<span>Coaching with Kolkata Police</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">More programmes</p>
+              <a href="programmes.html#women">Skills for women<span>Certified courses and livestock</span></a>
+              <a href="programmes.html#health">Health camps<span>Check-ups in slums and villages</span></a>
+              <a href="programmes.html#meals">Mid-day meals<span>Lunch in 31 schools</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Through the year</p>
+              <a href="programmes.html#events">Events and celebrations<span>Festivals, camps and drives</span></a>
+              <a href="programmes.html#amphan">Cyclone Amphan relief<span>6,000+ people reached</span></a>
+              <a href="stories.html">Success stories<span>The people behind the work</span></a>
+            </div>
+            <a class="menu-card span-3" href="programmes.html#shelters">
+              <div class="panel"><img class="frame__img" src="img/menu-shelter.jpg" alt="The Maya Foundation shelter for urban homeless people in Jadavpur" width="400" height="400" loading="lazy" data-source="client" data-subject="shelter building"></div>
+              <span class="t-card">Seven city shelters</span>
+              <span class="t-small muted">Run with the state from 2012</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="stories.html">Stories</a></div>
+      <div class="nav__item"><a class="nav__link" href="get-involved.html" aria-current="page">Get involved</a></div>
+      <div class="nav__item"><a class="nav__link" href="contact.html">Contact</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__ghost" href="get-involved.html#volunteer">Volunteer</a>
+      <a class="btn btn--primary" href="donate.html">Donate</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--photo hero--page ground-inverse" data-enter data-calm="left" data-box="none" data-tone="dark" aria-labelledby="hero-h">
+    <img class="hero__bg" src="img/involved/hero.jpg" alt="A visitor taking a selfie with laughing children at the residential school's winter party, 2025" width="960" height="669" fetchpriority="high" data-source="client" data-subject="winter party at the residential school">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">Give your time, your skills or a day of your year</h1>
+        <p class="hero__lead">Volunteer at our centres in Kolkata, intern with our field teams, spend a birthday at a shelter, or give books and clothes. Here is how each one works.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="donate.html">Donate<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#apply">Apply to volunteer</a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <nav class="subnav" aria-label="On this page">
+    <div class="wrap"><ul>
+      <li><a href="#volunteer">Volunteer</a></li>
+      <li><a href="#intern">Internships</a></li>
+      <li><a href="#celebrate">Celebrate with us</a></li>
+      <li><a href="#in-kind">Give in kind</a></li>
+      <li><a href="#partner">Partner with us</a></li>
+      <li><a href="#apply">Apply</a></li>
+    </ul></div>
+  </nav>
+
+  <section class="section way" id="volunteer" aria-labelledby="volunteer-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-5">
+          <h2 id="volunteer-h">Volunteer at our centres</h2>
+          <p>Give a few hours a week to the children at our Nabadisha centres and our residential school, or to the people at our shelters. You don't need to be a teacher: you need to turn up when you said you would.</p>
+          <ul class="chips" aria-label="What volunteers do">
+            <li>Teaching children</li><li>Spoken English</li><li>Basic computers</li><li>Craft and painting</li><li>Dance and music</li>
+            <li>Group play and storytelling</li><li>Photographs and reports</li><li>Collecting books, clothes and toys</li>
+          </ul>
+          <a class="link" href="#apply">Apply to volunteer<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        </div>
+        <figure class="pic span-7 start-6"><img src="img/involved/volunteer.jpg" alt="A woman bending over a table to help girls from the residential school with their work at a nature camp" width="960" height="669" loading="lazy" data-source="client" data-subject="nature camp"></figure>
+      </div>
+      <ol class="steps" aria-label="How volunteering works">
+        <li><h3>Apply online</h3><p>Fill in the form below, or the paper form if you prefer.</p></li>
+        <li><h3>We call you</h3><p>We talk about the days you can give and the work that suits you.</p></li>
+        <li><h3>Read our policies</h3><p>Child protection, gender, HIV/AIDS, sexual harassment at work, and our code of conduct.</p></li>
+        <li><h3>Start with a guide</h3><p>A senior member of staff guides you for as long as you are with us.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section way ground-sand" id="intern" aria-labelledby="intern-h">
+    <div class="wrap">
+      <div class="grid">
+        <figure class="pic span-6"><img src="img/involved/intern.jpg" alt="A speaker addressing young people who take notes at a workshop on government schemes with Mera Yuva Bharat, August 2025" width="960" height="633" loading="lazy" data-source="client" data-subject="workshop on government schemes"></figure>
+        <div class="span-5 start-8 stack-5">
+          <h2 id="intern-h">Internships for students</h2>
+          <p>Students of social work, health, education and development learn alongside our field teams. Institutes in Kolkata and Pune already send us their students.</p>
+          <ul class="chips" aria-label="Areas interns work in">
+            <li>Education</li><li>Child protection</li><li>Mother and child health</li><li>Adolescent health</li><li>Nutrition</li><li>Raising funds</li><li>Events and communication</li>
+          </ul>
+          <p class="names">Interns do action research and sample studies, document projects and prepare learning material.</p>
+        </div>
+      </div>
+      <div class="terms">
+        <div><h3>What we ask</h3><ul class="ticks">
+          <li>A letter from your institute</li>
+          <li>Weekly attendance, signed by your guide</li>
+          <li>A report of what you learned, and a short presentation if asked</li>
+          <li>An administrative fee of ₹2,000 towards organising your placement, with a receipt</li>
+        </ul></div>
+        <div><h3>What we offer</h3><ul class="ticks">
+          <li>A senior member of staff to guide you throughout</li>
+          <li>Real work at our shelters, centres and health camps</li>
+          <li>A free room at our Kolkata unit for student interns, when one is free</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section way ground-terracotta" id="celebrate" aria-labelledby="celebrate-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-5">
+          <h2 id="celebrate-h">Celebrate a day with us</h2>
+          <p>Spend a birthday, an anniversary or a festival with the people at our shelters. Families and local groups sponsor a special meal, new clothes for Durga Puja or gifts for the children, and can come along to share it.</p>
+          <ul class="ticks">
+            <li>A special meal at one of our shelters</li>
+            <li>New clothes for Durga Puja or Eid</li>
+            <li>Gifts and a party for the children at Nabadisha</li>
+          </ul>
+          <div class="btn-row"><a class="btn btn--primary" href="mailto:mayacharity@gmail.com?subject=Celebrating%20a%20day%20at%20a%20shelter">Plan a celebration<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="tel:+919230810206">Call +91 92308 10206</a></div>
+        </div>
+        <figure class="pic span-6 start-7"><img src="img/involved/christmas.jpg" alt="Nabadisha children with gift bags at decorated tables at their Christmas party, 2024" width="960" height="720" loading="lazy" data-source="client" data-subject="Christmas at Nabadisha"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section way" id="in-kind" aria-labelledby="in-kind-h">
+    <div class="wrap">
+      <div class="grid">
+        <figure class="pic span-6"><img src="img/involved/in-kind.jpg" alt="Children sitting on the floor of a hall holding up the gift packs they have just been given, with women standing behind them" width="1000" height="660" loading="lazy" data-source="client" data-subject="gift distribution"></figure>
+        <div class="span-5 start-8 stack-5">
+          <h2 id="in-kind-h">Give books, clothes and toys</h2>
+          <p>Things in good condition go straight to the children and the shelters.</p>
+          <ul class="ticks">
+            <li>School books, notebooks and stationery</li>
+            <li>Children's clothes, saris, and blankets for the winter</li>
+            <li>Toys, games and sports kit</li>
+            <li>Sanitary pads</li>
+          </ul>
+          <p>Bring them to our office at 15B Adhar Chandra Das Lane, Telengabagan, Kolkata 700067. Please call first on <a href="tel:+919230810206">+91 92308 10206</a>, so someone is there.</p>
+          <div class="aside-card">
+            <h3>Or give every month</h3>
+            <p>A monthly gift lets the shelters and the school plan meals and classes ahead.</p>
+            <a class="link" href="donate.html?freq=monthly">Start a monthly gift<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section way" id="partner" aria-labelledby="partner-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-5">
+          <h2 id="partner-h">Partner with us</h2>
+          <p>Companies, clubs, schools and hospitals work with us on health camps, training and relief. The British Council ran its Premier League Primary Stars course for our children; Lions Club Kolkata held eye camps at our school; Dabur India sent supplies after Cyclone Amphan.</p>
+          <p class="names">Also with us: Indian Medical Association, The Rotary Club of Calcutta, La Martiniere for Boys, State Bank of India and others. <a href="about.html#partners">See all our partners</a></p>
+          <a class="link" href="mailto:mayacharity@gmail.com?subject=Partnering%20with%20Maya%20Foundation">Write to us about a partnership<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        </div>
+        <figure class="pic span-7 start-6"><img src="img/involved/partner.jpg" alt="Children in sports bibs and caps with British Council and Premier League coaches on stage after the Primary Stars course, June 2025" width="960" height="669" loading="lazy" data-source="client" data-subject="Premier League Primary Stars course"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-sand" id="apply" aria-labelledby="apply-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-4 stack-5">
+          <h2 id="apply-h">Apply to volunteer or intern</h2>
+          <p>Tell us a little about yourself and when you are free, and we will call or write back.</p>
+          <p class="names">Don't send ID numbers or documents here. We check your ID, and for interns the letter from your institute, when you join.</p>
+          <ul class="contacts">
+            <li><a href="mailto:mayacharity@gmail.com">mayacharity@gmail.com</a></li>
+            <li><a href="tel:+919007095806">+91 90070 95806</a> or <a href="tel:+919230810206">+91 92308 10206</a></li>
+            <li><a href="pdf/volunteer-internship-form.pdf" download>Prefer paper? Download the form (PDF, 190 KB)</a></li>
+          </ul>
+        </div>
+        <div class="apply-card span-7 start-6">
+          <!-- shortcut: mailto stand-in until the form service is chosen (hosting is still open); put its address in data-endpoint
+               and the kit sends it by fetch with a "Sent" line. Only what we need to reply: no ID, date of birth or photo. -->
+          <form class="form" id="apply-form" action="mailto:mayacharity@gmail.com?subject=Volunteer%20or%20internship%20application" method="post" enctype="text/plain" data-endpoint=""
+            data-sent="Thank you. Your application has reached us, and we'll be in touch." data-fix="{n} to fix before sending.">
+            <fieldset class="field--full"><legend>I want to</legend>
+              <div class="picks">
+                <input type="radio" name="role" id="r-volunteer" value="Volunteer" checked><label for="r-volunteer">Volunteer</label>
+                <input type="radio" name="role" id="r-intern" value="Internship"><label for="r-intern">Intern</label>
+              </div>
+            </fieldset>
+            <div class="field"><label for="a-name">Your name</label><input id="a-name" name="name" autocomplete="name" required aria-describedby="a-name-err"><p class="field__error" id="a-name-err" hidden>Write your name.</p></div>
+            <div class="field"><label for="a-phone">Mobile number</label><input id="a-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9 +]{10,16}" aria-describedby="a-phone-err"><p class="field__error" id="a-phone-err" hidden>Write a mobile number of 10 digits, like 98300 12345.</p></div>
+            <div class="field"><label for="a-email">Email</label><input id="a-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="a-email-err"><p class="field__error" id="a-email-err" hidden>Write an email address with an @, like name@gmail.com.</p></div>
+            <div class="field"><label for="a-city">Where you live</label><input id="a-city" name="area" autocomplete="address-level2" placeholder="Salt Lake, Kolkata"></div>
+            <div class="field"><label for="a-from">From</label><input id="a-from" name="from" type="date"></div>
+            <div class="field"><label for="a-to">To</label><input id="a-to" name="to" type="date"></div>
+            <div class="field field--full"><label for="a-inst">College or institute <span class="hint">(interns)</span></label><input id="a-inst" name="institute" autocomplete="organization" placeholder="Name and course"></div>
+            <fieldset class="field--full"><legend>What you'd like to do <span class="hint">(pick any)</span></legend>
+              <div class="picks">
+                <input type="checkbox" name="interest" id="i-teach" value="Teaching children"><label for="i-teach">Teaching children</label>
+                <input type="checkbox" name="interest" id="i-english" value="Spoken English"><label for="i-english">Spoken English</label>
+                <input type="checkbox" name="interest" id="i-computers" value="Basic computers"><label for="i-computers">Basic computers</label>
+                <input type="checkbox" name="interest" id="i-craft" value="Craft and painting"><label for="i-craft">Craft and painting</label>
+                <input type="checkbox" name="interest" id="i-music" value="Dance and music"><label for="i-music">Dance and music</label>
+                <input type="checkbox" name="interest" id="i-health" value="Health"><label for="i-health">Health</label>
+                <input type="checkbox" name="interest" id="i-research" value="Research and documentation"><label for="i-research">Research and documentation</label>
+                <input type="checkbox" name="interest" id="i-funds" value="Raising funds and events"><label for="i-funds">Raising funds and events</label>
+              </div>
+            </fieldset>
+            <div class="field field--full"><label for="a-about">Anything else we should know</label><textarea id="a-about" name="about" rows="4" placeholder="Your skills, languages, and the days you are free"></textarea></div>
+            <div class="field field--full"><label class="consent" for="a-consent"><input id="a-consent" name="consent" type="checkbox" value="yes" required aria-describedby="a-consent-err"><span>Maya Foundation may contact me about this application and keep these details for it. See our <a href="privacy.html">privacy policy</a>.</span></label><p class="field__error" id="a-consent-err" hidden>Tick this so we can contact you.</p></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Send my application</button></div>
+            <p class="form__status" data-form-status></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 class="span-4" id="faq-h">Frequently asked questions</h2>
+        <div class="faq span-7 start-6">
+          <details open><summary>Is there a fee?</summary><p>Interns and volunteers on a set placement pay an administrative fee of ₹2,000 towards organising it, and get a receipt. We'll tell you before you start.</p></details>
+          <details open><summary>How long can I volunteer?</summary><p>As long as suits you: a few weeks or a whole year. Tell us your dates in the form and we'll plan around them.</p></details>
+          <details open><summary>Can I stay at the centre?</summary><p>Student interns can have a free room at our Kolkata unit when one is free. Ask when you apply.</p></details>
+          <details open><summary>What are the rules at the centres?</summary><p>No tobacco anywhere at our offices or projects. You read and follow our policies on child protection, gender, HIV/AIDS, sexual harassment at work and our code of conduct.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<footer class="footer closing footer--dark ground-inverse site-footer" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta give-strip">
+      <div class="give-strip__head">
+        <h2 id="close-h">Give where it's needed most</h2>
+        <p>Donations are tax-exempt under Section 80G. You get the receipt by email.</p>
+      </div>
+      <!-- no script: one click sends donate.html?freq=once|monthly&amount=500..5000 (the pressed button's value), where the payment is made -->
+      <form class="give" action="donate.html" method="get">
+        <fieldset>
+          <legend>How often</legend>
+          <input type="radio" name="freq" id="g-once" value="once" checked><label for="g-once"><span>Once</span></label>
+          <input type="radio" name="freq" id="g-monthly" value="monthly"><label for="g-monthly"><span>Monthly</span></label>
+        </fieldset>
+        <fieldset class="give__amounts">
+          <legend>Amount</legend>
+          <button class="give__amt" type="submit" name="amount" value="500">Donate ₹500</button><button class="give__amt" type="submit" name="amount" value="1000">Donate ₹1,000</button><button class="give__amt" type="submit" name="amount" value="2000">Donate ₹2,000</button><button class="give__amt" type="submit" name="amount" value="5000">Donate ₹5,000</button>
+        </fieldset>
+        <p><a class="link" href="donate.html">Give another amount</a></p>
+      </form>
+    </div>
+    <div class="closing__links">
+      <div class="grid site-footer__grid">
+        <div class="span-4 site-footer__brand">
+          <a class="footer__mark" href="index.html"><img class="logo-tile" src="img/mark.png" alt="" width="94" height="77" loading="lazy">Maya Foundation</a>
+          <p>A registered society in Kolkata since 2001, running shelters, a girls' school and health camps across West Bengal.</p>
+          <!-- shortcut: mailto stand-in until the newsletter service is chosen; swap action for its form address -->
+          <form class="form" id="news" action="mailto:news@mayafoundation.example" method="post" enctype="text/plain" data-endpoint="" novalidate>
+            <div class="field"><label for="n-email">One story a month from our centres</label>
+              <input id="n-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="n-email-err">
+              <p class="field__error" id="n-email-err" hidden>Write an email address with an @, like name@gmail.com.</p></div>
+            <div class="btn-row"><button class="btn btn--secondary" type="submit">Subscribe</button></div>
+            <p class="form__status" role="status" data-form-status></p>
+          </form>
+        </div>
+        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="about.html#profile">Who we are</a></li><li><a href="about.html#governing-body">Governing body</a></li><li><a href="about.html#reports">Annual reports</a></li><li><a href="about.html#partners">Partners</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>What we do</h3><ul><li><a href="programmes.html#shelters">Shelters</a></li><li><a href="programmes.html#school">School for girls</a></li><li><a href="programmes.html#health">Health camps</a></li><li><a href="stories.html">Stories</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Get involved</h3><ul><li><a href="donate.html">Donate</a></li><li><a href="get-involved.html#volunteer">Volunteer</a></li><li><a href="get-involved.html#intern">Internships</a></li><li><a href="contact.html">Contact us</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Reach us</h3><ul><li>Adhar Chandra Das Lane, Kolkata</li><li><a href="tel:+919230810206">+91 92308 10206</a></li><li><a href="https://www.facebook.com/mayafoundation.net/">Facebook</a></li><li><a href="https://www.instagram.com/mayafoundation_ngo/">Instagram</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Maya Foundation &middot; Society reg. S/1L/8159 &middot; NGO Darpan WB/2017/0120309</span>
+        <span><a href="privacy.html">Privacy</a> &nbsp; <a href="terms.html">Terms</a> &nbsp; <a href="refund.html">Refunds</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar ground-inverse" aria-label="Quick actions">
+  <a class="btn btn--primary" href="donate.html">Donate</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="bits.js?v=3"></script>
+<script type="module" src="subnav.js?v=3"></script>
+</body>
+</html>

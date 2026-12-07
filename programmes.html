@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><!-- demo only: remove on every page at launch (LAUNCH.md) -->
+<title>Our work: shelters, schooling and health care in West Bengal | Maya Foundation</title>
+<meta name="description" content="What Maya Foundation does in Kolkata and West Bengal: seven shelters for homeless people, a residential school for 100 girls, Nabadisha centres with Kolkata Police, skills for women, health camps, meals and Cyclone Amphan relief.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Our work in Kolkata and West Bengal | Maya Foundation">
+<meta property="og:description" content="Shelters, schooling, health camps, meals and relief, run with the state government and Kolkata Police.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<meta name="theme-color" content="#0e4b50">
+<!-- <link rel="canonical" href="https://mayafoundation.net/"> once the new site is live on the domain -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="programmes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&family=Hanken+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="site.css?v=22">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
+<!-- page CSS: the shorter photo hero and the on-this-page bar (as on About), the shelter list, the two programme
+     blocks beside the developing photograph, the three skill cards, the health list and photographs, the two meal
+     columns, the Amphan photographs on the terracotta band and the events list -->
+<style>
+  /* the hero: three quarters of a screen, so the page bar shows under it */
+  .hero--page .hero__bg { --ly-pos: 50% 40%; }
+
+  main > section[id] { scroll-margin-top: calc(var(--nav) + 64px); }
+
+  /* a year at our shelters (dc.js). At rest (no script): the chapters two to a row, each photograph over its words */
+  .dc { margin-top: var(--s-7); }
+  .dc__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--gutter); margin: 0; padding: 0; list-style: none; }
+  .dc__ch { display: grid; gap: var(--s-4); align-content: start; }
+  .dc__card { position: relative; margin: 0; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--r-lg); background: var(--p-surface);
+    box-shadow: 0 0 0 1px rgb(43 33 24 / .1), 0 24px 48px -28px rgb(43 33 24 / .6); }
+  .dc__card img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; }
+  .dc__veil { position: absolute; inset: 0; background: var(--p-bg); opacity: 0; pointer-events: none; }
+  .dc__words { display: grid; gap: var(--s-3); max-width: 42ch; }
+  .dc__num { font: var(--display-weight) 20px/1 var(--font-display); color: var(--p-muted); }
+  .dc__num span { font-size: 56px; line-height: .9; letter-spacing: var(--display-tracking-xl); color: #a6432d; margin-right: var(--s-2); }
+  .dc__words h3 { font-size: clamp(26px, 2.2vw, 34px); line-height: 1.15; }
+  .dc__words p:last-child { font-size: 18px; line-height: 1.55; }
+  .dc__controls { display: none; }
+  @media (max-width: 639px) { .dc__list { grid-template-columns: minmax(0, 1fr); } }
+
+  /* live: the stack on the left seven columns, the words and controls on the right; the cards are placed by dc.js */
+  .dc.is-live { --stage: clamp(420px, 60svh, 600px); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: minmax(0, 1fr) auto;
+    column-gap: var(--gutter); height: var(--stage); perspective: 1400px; perspective-origin: 0% 50%; touch-action: pan-y;
+    overflow-x: clip; overflow-clip-margin: 32px; }   /* nothing of the stack ever widens the page; the margin keeps the shadows */
+  .dc.is-live :is(.dc__list, .dc__ch) { display: contents; }
+  .dc.is-live .dc__card { position: absolute; top: 0; left: 0; grid-area: 1 / 1 / 3 / 2; height: 100%; aspect-ratio: 4 / 5; width: auto;
+    transform-origin: 0 50%; cursor: grab; box-shadow: 0 2px 6px rgb(43 33 24 / .1), 0 40px 70px -34px rgb(43 33 24 / .7); will-change: transform; }
+  .dc.is-live.is-dragging .dc__card { cursor: grabbing; }
+  .dc.is-live :is(.dc__words, .dc__controls) { position: relative; z-index: 1100; }
+  .dc.is-live .dc__words { grid-area: 1 / 2; align-self: end; padding-bottom: var(--s-6); opacity: 0; visibility: hidden; filter: blur(4px); translate: 0 -4px;
+    transition: opacity 150ms ease-out, filter 150ms ease-out, translate 150ms ease-out, visibility 0s 150ms; }
+  .dc.is-live .dc__words.is-on { opacity: 1; visibility: visible; filter: none; translate: none;
+    transition: opacity 300ms cubic-bezier(.2, 0, 0, 1) 120ms, filter 300ms cubic-bezier(.2, 0, 0, 1) 120ms, translate 300ms cubic-bezier(.2, 0, 0, 1) 120ms, visibility 0s 120ms; }
+  .dc.is-live .dc__words.is-on.from-below { translate: none; }
+  .dc.is-live .dc__controls { grid-area: 2 / 2; display: flex; align-items: center; gap: var(--s-4); }
+  .dc__arrow { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line-strong); background: #fbf5ec;
+    color: var(--p-ink); cursor: pointer; transition: background-color 150ms ease-out, border-color 150ms ease-out, scale 150ms ease-out; }
+  .dc__arrow svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .dc__arrow:hover { background: var(--p-ink); border-color: var(--p-ink); color: #fbf5ec; }
+  .dc__arrow:active { scale: .96; }
+  .dc__segs { display: flex; gap: var(--s-2); flex: 1; }
+  .dc__seg { flex: 1; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; align-items: center; }
+  .dc__seg span { display: block; height: 3px; border-radius: 3px; background: var(--line-strong); overflow: hidden; position: relative; }
+  .dc__seg span::after { content: ""; position: absolute; inset: 0; background: #a6432d; transform: scaleX(0); transform-origin: left; transition: transform 300ms cubic-bezier(.2, 0, 0, 1); }
+  .dc__seg[aria-current="true"] span::after { transform: none; }
+  .dc__seg:hover span { background: var(--p-muted); }
+  .dc :is(.dc__arrow, .dc__seg):focus-visible { outline: 2px solid var(--p-action); outline-offset: 3px; }
+  .dc__seg:focus-visible { border-radius: 4px; }
+  @media (max-width: 1023px) {
+    .dc.is-live { --stage: clamp(360px, 62vw, 520px); grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--stage) auto auto; height: auto; row-gap: var(--s-5); }
+    .dc.is-live .dc__card { grid-area: 1 / 1 / 2 / 2; }   /* explicit ends: an absolute grid item with an open end stretches to the container */
+    .dc.is-live .dc__words { grid-area: 2 / 1; padding-bottom: 0; }
+    .dc.is-live .dc__controls { grid-area: 3 / 1; }
+  }
+  @media (max-width: 639px) { .dc.is-live { --stage: min(92vw, 380px); } .dc.is-live .dc__card { aspect-ratio: 3 / 4; } .dc__num span { font-size: 44px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .dc.is-live .dc__words, .dc.is-live .dc__words.is-on { filter: none; translate: none; transition: opacity 200ms ease-out, visibility 0s; }
+    .dc__arrow, .dc__seg span::after { transition: none; }
+  }
+
+  /* a framed photograph: zooms a little inside its frame on hover */
+  :where(.pic, .ticks) { margin: 0; }   /* zero specificity, so a stack's spacing still applies */
+  .pic { position: relative; overflow: hidden; border-radius: var(--r-md); background: var(--p-surface); aspect-ratio: 4 / 3;
+    box-shadow: 0 0 0 1px rgb(43 33 24 / .1), 0 18px 36px -24px rgb(43 33 24 / .55); }
+  .pic--wide { aspect-ratio: 3 / 2; }
+  .pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 700ms cubic-bezier(.2, .8, .2, 1); }
+  .pic:hover img { transform: scale(1.03); }
+  main h3 { font: var(--display-weight) var(--t-card)/1.25 var(--font-display); letter-spacing: var(--display-tracking); }
+
+  /* the seven shelters: name and partner, residents, the year it opened */
+  .shelters { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .shelters li { display: grid; grid-template-columns: minmax(0, 1fr) 96px 120px; gap: var(--s-5); align-items: center; padding: var(--s-4) 0;
+    border-bottom: 1px solid var(--line); transition: background-color 200ms ease; }
+  .shelters li:hover h3 { color: #a6432d; }
+  .shelters h3 { font-size: 22px; }
+  .shelters li > div p { margin-top: 2px; font-size: var(--t-small); }
+  .shelters__n { font: var(--display-weight) 34px/1 var(--font-display); letter-spacing: var(--display-tracking-xl); color: #a6432d; font-variant-numeric: tabular-nums; }
+  .shelters small { display: block; margin-top: 4px; font: 500 var(--t-label)/1.2 var(--font-text); color: var(--p-muted); letter-spacing: 0; }
+  .shelters__since { font-size: var(--t-small); font-weight: 500; }
+  .shelters__since small { margin: 0 0 2px; }
+
+  /* schooling: two programme blocks beside the developing photograph */
+  .develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(560px, var(--ly-fit, 560px)); align-self: start;
+    box-shadow: 0 0 0 1px rgb(43 33 24 / .1), 0 24px 48px -28px rgb(43 33 24 / .6); }
+  .develop > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* skills for women: three photographs with their words */
+  .cards3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin: 0; padding: 0; list-style: none; }
+  .cards3 li { display: grid; gap: var(--s-3); align-content: start; }
+  .cards3 .pic { margin-bottom: var(--s-2); }
+
+  /* lists with a terracotta tick (marigold on the terracotta band) */
+  .ticks { display: grid; gap: var(--s-3); padding: 0; list-style: none; }
+  .ticks li { position: relative; padding-left: var(--s-6); }
+  .ticks li::before { content: ""; position: absolute; left: 0; top: .45em; width: 14px; height: 8px; border-left: 2px solid #a6432d; border-bottom: 2px solid #a6432d; rotate: -45deg; }
+  .ground-terracotta .ticks li::before { border-color: var(--p-accent); }
+  .pics2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+  .pics2 .pic { aspect-ratio: 3 / 4; }
+
+  /* Amphan: four photographs on the terracotta band, the widest first */
+  .amphan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
+  .amphan .pic { box-shadow: 0 18px 36px -24px rgb(20 10 5 / .6); }
+  .ground-terracotta .btn--primary { --action: var(--p-accent); --action-ink: var(--p-accent-ink); width: fit-content; }
+
+  /* recent events: the date, then the event */
+  .pic--tall { aspect-ratio: 3 / 4; }
+  #events .grid { margin-top: var(--s-6); }
+  .events { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .events li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: var(--s-4); padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
+  .events time { font: 500 var(--t-small)/1.5 var(--font-text); color: #a6432d; }
+
+  @media (max-width: 1023px) {
+    .develop { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-6); }
+    .cards3 { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-7); }
+    .pics2 { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--s-6); }
+    .shelters, .amphan { margin-top: var(--s-6); }
+    .events { margin-top: var(--s-6); }
+    .pic--tall { max-width: 420px; }
+  }
+  @media (max-width: 639px) {
+    .cards3 { grid-template-columns: minmax(0, 1fr); }
+    .pics2 { gap: var(--s-3); }
+    .shelters li { grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-2) var(--s-4); }
+    .shelters__since { grid-column: 1; }
+    .shelters__n { grid-row: 1 / span 2; grid-column: 2; text-align: right; }
+    .events li { grid-template-columns: minmax(0, 1fr); gap: var(--s-1); }
+    .meals > div + div { margin-top: var(--s-6); }
+  }
+  @media (prefers-reduced-motion: reduce) { .pic img, .shelters li { transition: none; } .pic:hover img { transform: none; } }
+</style>
+
+
+</head>
+<body>
+<!-- kind: service (site-kind other), a Kolkata charity's programmes page. deal: the site's palette A "Bengal warm" (teal, terracotta for the
+     one Amphan band, marigold for giving only, bone page), Newsreader + Hanken Grotesk, the photo hero of About, nav-centre with the tone bar,
+     the giving footer. moment: picture-develops (film) on the school photograph; #year is a depth carousel (dc.js, a port of React Bits' DepthCarousel), the owner's choice over a pinned scroll story. -->
+<header class="nav nav--centre nav--tone site-nav">
+  <div class="nav__top">
+    <div class="wrap nav__top-in">
+      <p class="nav__note"><span class="dot" aria-hidden="true"></span>Donations are tax-exempt under Section 80G</p>
+      <ul class="nav__contact" aria-label="Contact">
+        <li><a href="tel:+919230810206">+91 92308 10206</a></li>
+        <li><a href="mailto:mayacharity@gmail.com">mayacharity@gmail.com</a></li>
+        <li><a href="https://www.facebook.com/mayafoundation.net/">Facebook</a></li>
+        <li><a href="https://www.instagram.com/mayafoundation_ngo/">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="index.html"><img src="img/mark.png" alt="" width="94" height="77">Maya Foundation</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="about.html">About <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Who we are</p>
+              <a href="about.html#profile">Profile<span>Registered in Kolkata in 2001</span></a>
+              <a href="about.html#history">History<span>From Kolkata's slums to rural Bengal</span></a>
+              <a href="about.html#mission">Vision and mission<span>What we work towards</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">People</p>
+              <a href="about.html#secretary">From the secretary<span>This year's letter</span></a>
+              <a href="about.html#governing-body">Governing body<span>Our elected committee</span></a>
+              <a href="about.html#team">Organisation chart<span>Who runs each programme</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Accountability</p>
+              <a href="about.html#reports">Annual reports<span>Every year from 2017</span></a>
+              <a href="about.html#audit">Audit reports<span>Our audited accounts</span></a>
+              <a href="about.html#partners">Partners and donors<span>Who we work with</span></a>
+            </div>
+            <a class="menu-card span-3" href="about.html#registrations">
+              <div class="panel"><img class="frame__img" src="img/menu-about.jpg" alt="Residents and staff of our shelter for homeless women with their banners on a Kolkata street" width="800" height="480" loading="lazy" data-source="client" data-subject="staff on an enrolment drive"></div>
+              <span class="t-card">Registered and audited</span>
+              <span class="t-small muted">80G, 12AA and NGO Darpan</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item">
+        <a class="nav__link" href="programmes.html" aria-current="page">What we do <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Programmes</p>
+              <a href="programmes.html#shelters">Shelters<span>Beds, meals and health checks</span></a>
+              <a href="programmes.html#school">School for girls<span>100 girls live and study</span></a>
+              <a href="programmes.html#nabadisha">Nabadisha centre<span>Coaching with Kolkata Police</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">More programmes</p>
+              <a href="programmes.html#women">Skills for women<span>Certified courses and livestock</span></a>
+              <a href="programmes.html#health">Health camps<span>Check-ups in slums and villages</span></a>
+              <a href="programmes.html#meals">Mid-day meals<span>Lunch in 31 schools</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Through the year</p>
+              <a href="programmes.html#events">Events and celebrations<span>Festivals, camps and drives</span></a>
+              <a href="programmes.html#amphan">Cyclone Amphan relief<span>6,000+ people reached</span></a>
+              <a href="stories.html">Success stories<span>The people behind the work</span></a>
+            </div>
+            <a class="menu-card span-3" href="programmes.html#shelters">
+              <div class="panel"><img class="frame__img" src="img/menu-shelter.jpg" alt="The Maya Foundation shelter for urban homeless people in Jadavpur" width="400" height="400" loading="lazy" data-source="client" data-subject="shelter building"></div>
+              <span class="t-card">Seven city shelters</span>
+              <span class="t-small muted">Run with the state from 2012</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="stories.html">Stories</a></div>
+      <div class="nav__item"><a class="nav__link" href="get-involved.html">Get involved</a></div>
+      <div class="nav__item"><a class="nav__link" href="contact.html">Contact</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__ghost" href="get-involved.html#volunteer">Volunteer</a>
+      <a class="btn btn--primary" href="donate.html">Donate</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--photo hero--page ground-inverse" data-enter data-calm="left" data-box="none" data-tone="dark" aria-labelledby="hero-h">
+    <img class="hero__bg" src="img/programmes/hero.jpg" srcset="img/programmes/hero-1000.jpg 1000w, img/programmes/hero.jpg 2000w" sizes="100vw" alt="Children, mothers and staff at the Nabadisha centre in Ultadanga on the morning of Mahalaya" width="2000" height="1500" fetchpriority="high" data-source="client" data-subject="children at the Nabadisha centre">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">Shelters, schools and health care in West Bengal</h1>
+        <p class="hero__lead">Seven shelters for homeless people, a residential school for 100 girls, lunch in 31 government schools and free health camps, run with the state government and Kolkata Police.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="donate.html">Donate<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#shelters">See our shelters</a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <nav class="subnav" aria-label="On this page">
+    <div class="wrap"><ul>
+      <li><a href="#shelters">Shelters</a></li>
+      <li><a href="#school">School for girls</a></li>
+      <li><a href="#nabadisha">Nabadisha</a></li>
+      <li><a href="#women">Skills for women</a></li>
+      <li><a href="#health">Health camps</a></li>
+      <li><a href="#meals">Meals</a></li>
+      <li><a href="#amphan">Amphan relief</a></li>
+      <li><a href="#events">Recent events</a></li>
+    </ul></div>
+  </nav>
+
+  <!-- a year at our shelters: a depth carousel (dc.js; a vanilla port of React Bits' DepthCarousel, MIT + Commons Clause,
+       read from the live registry 2026-12-06). Live, the photographs stand in a stack: the front one large, the next three
+       receding into the paper behind it; drag, swipe, click a card behind, the arrow keys or the bars below the words bring
+       one forward, and its number, title and words change beside the stack. A vertical wheel always scrolls the page.
+       Without script the four chapters stand two to a row, each photograph over its words. -->
+  <section class="section" id="year" aria-labelledby="year-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="year-h">A year at our shelters</h2><p>Festivals, meals and new clothes with the people who live at our shelters, from Kulti to Kalighat.</p></div>
+      <div class="dc" aria-roledescription="carousel" aria-label="Photographs from our shelters">
+        <ol class="dc__list">
+          <li class="dc__ch">
+            <figure class="dc__card"><img src="img/programmes/year-kulti-clothes.jpg" alt="Residents of the Ashray shelter in Kulti, young and old, holding their new clothes in front of the shelter's banner" width="1600" height="1048" loading="lazy" draggable="false" data-source="client"><span class="dc__veil" aria-hidden="true"></span></figure>
+            <div class="dc__words"><p class="dc__num"><span>01</span> of 04</p><h3>New clothes at Ashray, Kulti</h3><p>Every resident of our shelter in Kulti, near Asansol, got new clothes in 2024, from the children to the grandparents.</p></div>
+          </li>
+          <li class="dc__ch">
+            <figure class="dc__card"><img src="img/programmes/year-kulti-lunch.jpg" alt="Elderly residents eating lunch at round tables in a garden" width="960" height="720" loading="lazy" draggable="false" data-source="client"><span class="dc__veil" aria-hidden="true"></span></figure>
+            <div class="dc__words"><p class="dc__num"><span>02</span> of 04</p><h3>Lunch in the winter sun</h3><p>On Christmas Day our staff at Kulti set the tables out in the garden and served lunch in the sun.</p></div>
+          </li>
+          <li class="dc__ch">
+            <figure class="dc__card"><img src="img/programmes/year-tarakeswar.jpg" alt="Residents of the Tarakeswar shelter seated at tables for a special meal" width="1200" height="900" loading="lazy" draggable="false" data-source="client"><span class="dc__veil" aria-hidden="true"></span></figure>
+            <div class="dc__words"><p class="dc__num"><span>03</span> of 04</p><h3>A special meal at Tarakeswar</h3><p>Residents of our Tarakeswar shelter at a special meal, cooked and served by our staff in 2024.</p></div>
+          </li>
+          <li class="dc__ch">
+            <figure class="dc__card"><img src="img/programmes/year-kalighat.jpg" alt="Children and women seated in rows in the hall of the Kalighat shelter during a clothes distribution" width="1032" height="465" loading="lazy" draggable="false" data-source="client"><span class="dc__veil" aria-hidden="true"></span></figure>
+            <div class="dc__words"><p class="dc__num"><span>04</span> of 04</p><h3>New clothes at Kalighat</h3><p>Families at our Kalighat shelter, run with Kolkata Municipal Corporation, received new clothes in 2024.</p></div>
+          </li>
+        </ol>
+        <div class="dc__controls">
+          <button class="dc__arrow" type="button" data-step="-1" aria-label="Previous photograph"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+          <div class="dc__segs">
+            <button class="dc__seg" type="button" aria-label="Show New clothes at Ashray, Kulti" aria-current="true"><span></span></button>
+            <button class="dc__seg" type="button" aria-label="Show Lunch in the winter sun"><span></span></button>
+            <button class="dc__seg" type="button" aria-label="Show A special meal at Tarakeswar"><span></span></button>
+            <button class="dc__seg" type="button" aria-label="Show New clothes at Kalighat"><span></span></button>
+          </div>
+          <button class="dc__arrow" type="button" data-step="1" aria-label="Next photograph"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="shelters" aria-labelledby="shelters-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-5">
+          <h2 id="shelters-h">Seven shelters for homeless people</h2>
+          <p>Since 2012 we have run shelters for urban homeless people with the Government of West Bengal. They take in elderly people turned out of their homes, families living on the street and relatives of patients who sleep outside Kolkata's hospitals.</p>
+          <p>Every week our staff go out to find people who need a bed, at stations and on the pavements.</p>
+          <figure class="pic pic--wide"><img src="img/programmes/shelter-diwali.jpg" alt="Women at our shelter for homeless women holding lit lamps at Diwali, 2024" width="1280" height="720" loading="lazy" data-source="client" data-subject="women's shelter"></figure>
+        </div>
+        <ol class="shelters span-7 start-6">
+          <li><div><h3>Shelter for women</h3><p>Telengabagan, Kolkata, with the Women and Child Development and Social Welfare Department</p></div><p class="shelters__n">56<small>residents</small></p><p class="shelters__since"><small>Since</small>April 2012</p></li>
+          <li><div><h3>Shelter for men</h3><p>Rajabazar, Kolkata, with the Women and Child Development and Social Welfare Department</p></div><p class="shelters__n">45<small>residents</small></p><p class="shelters__since"><small>Since</small>August 2013</p></li>
+          <li><div><h3>Kalighat shelter</h3><p>Kalighat Road, Kolkata, with Kolkata Municipal Corporation and WB-SUDA</p></div><p class="shelters__n">100<small>residents</small></p><p class="shelters__since"><small>Since</small>February 2020</p></li>
+          <li><div><h3>Ram Prasad Awas</h3><p>Halisahar, with Halisahar Municipality and WB-SUDA</p></div><p class="shelters__n">50<small>residents</small></p><p class="shelters__since"><small>Since</small>April 2020</p></li>
+          <li><div><h3>Ashray</h3><p>Kulti, Asansol, with Asansol Municipal Corporation and WB-SUDA</p></div><p class="shelters__n">50<small>residents</small></p><p class="shelters__since"><small>Since</small>December 2020</p></li>
+          <li><div><h3>Nirhara</h3><p>Kalyani, with Kalyani Municipality and WB-SUDA</p></div><p class="shelters__n">50<small>residents</small></p><p class="shelters__since"><small>Since</small>February 2021</p></li>
+          <li><div><h3>Dishari</h3><p>Santipur, with Santipur Municipality and WB-SUDA</p></div><p class="shelters__n">50<small>residents</small></p><p class="shelters__since"><small>Since</small>July 2021</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="school" aria-labelledby="school-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-5">
+          <h2 id="school-h">A residential school for 100 girls</h2>
+          <p>At our hostel in Bijoygarh, Jadavpur, 100 girls from very poor families live and study with the Samagra Shiksha Mission of West Bengal. Most could not stay in school from home.</p>
+          <ul class="ticks">
+            <li>Self-defence training with Kolkata Police's Tejaswini programme</li>
+            <li>The British Council's Premier League Primary Stars course, in Kolkata</li>
+            <li>Nature camps, Holi and Basanta Utsab at the hostel</li>
+          </ul>
+          <a class="link" href="stories.html">Read the children's stories<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        </div>
+        <!-- picture-develops (dealt moment): the girls of the residential school, coming up like a print once as it scrolls into view -->
+        <figure class="develop span-7 start-6" data-moment="picture-develops"><img src="img/programmes/school-camp.jpg" alt="Girls from our residential school with their teachers outside a school during a nature camp, 2025" width="960" height="720" loading="lazy" data-source="client" data-subject="girls of the residential school"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="nabadisha" aria-labelledby="nabadisha-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-5">
+          <h2 id="nabadisha-h">Nabadisha, after school with Kolkata Police</h2>
+          <p>At the Nabadisha centres in the Ultadanga and Phoolbagan police stations, children whose parents both work come after school, so they don't drop out.</p>
+          <ul class="ticks">
+            <li>Help with homework from teachers and para-teachers</li>
+            <li>Drawing, sport and a vocational teacher</li>
+            <li>Monthly health check-ups for children at 22 Nabadisha centres</li>
+            <li>Diwali, Saraswati Puja and Rabindra Jayanti, celebrated together</li>
+          </ul>
+        </div>
+        <div class="pics2 span-7 start-6">
+          <figure class="pic"><img src="img/programmes/nabadisha-diwali.jpg" alt="Nabadisha children sitting in a circle round a lit clay lamp at Diwali" width="778" height="778" loading="lazy" data-source="client" data-subject="Diwali at Nabadisha"></figure>
+          <figure class="pic"><img src="img/programmes/nabadisha-centre.jpg" alt="Children and their teachers in the hall of the Nabadisha centre in Ultadanga" width="720" height="1240" loading="lazy" data-source="client" data-subject="Nabadisha centre"></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="women" aria-labelledby="women-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="women-h">Skills that earn women a living</h2><p>Courses in Kolkata, and farming in rural Murshidabad, so women can bring money home.</p></div>
+      <ul class="cards3">
+        <li><figure class="pic"><img src="img/ch-women.jpg" alt="Women seated round a mat during a beautician training class, seen from above" width="1342" height="652" loading="lazy" data-source="client" data-subject="beautician training"></figure>
+          <h3>Beautician courses</h3><p>Women who finish the course get a certificate from Mera Yuva Bharat (formerly Nehru Yuva Kendra), Kolkata (North), of the Ministry of Youth Affairs and Sports.</p></li>
+        <li><figure class="pic"><img src="img/programmes/mayar-khela.jpg" alt="Women and girls of Mayar Khela at a festival stall decorated with balloons" width="400" height="330" loading="lazy" data-source="client" data-subject="Mayar Khela"></figure>
+          <h3>Mayar Khela</h3><p>Our culture and skills programme for women and girls, with classes in drawing and singing as well as beauty work.</p></li>
+        <li><figure class="pic"><img src="img/programmes/women-rural.jpg" alt="Women of a farming programme standing together in a village in Murshidabad" width="400" height="408" loading="lazy" data-source="client" data-subject="women farmers in Sagardighi"></figure>
+          <h3>Farming in Sagardighi</h3><p>Scheduled Tribe families in Sagardighi block, Murshidabad, received goats, sheep, seeds and fertiliser with the Bose Institute, and began selling what they grow.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="health" aria-labelledby="health-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-5">
+          <h2 id="health-h">Free health camps in slums, shelters and villages</h2>
+          <p>Our doctors and volunteers hold check-up camps where people cannot easily reach a clinic, and awareness drives on thalassemia, cancer and HIV.</p>
+          <ul class="ticks">
+            <li>Monthly check-ups at our shelters and at the Nabadisha centres</li>
+            <li>Cataract operations for residents of our Chandannagar shelter, with Bhadreshwar Netra Darpan Hospital, in 2024</li>
+            <li>HIV screening for long-distance truck drivers at Dankuni, with the West Bengal State AIDS Prevention and Control Society</li>
+            <li>Durga Puja check-up camps at Telengabagan, Gouribari and Pallyshree, October 2024</li>
+          </ul>
+        </div>
+        <div class="pics2 span-7 start-6">
+          <figure class="pic"><img src="img/programmes/health-screening.jpg" alt="A doctor seeing women at a cervical cancer screening camp, 2025" width="960" height="633" loading="lazy" data-source="client" data-subject="blood pressure check"></figure>
+          <figure class="pic"><img src="img/programmes/health-dankuni.jpg" alt="Health workers checking truck drivers at an HIV screening camp in Dankuni, 2024" width="960" height="720" loading="lazy" data-source="client" data-subject="health camp"></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="meals" aria-labelledby="meals-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="meals-h">Hot meals for school children and families</h2><p>During the 2020 lockdown we cooked for about 1,200 homeless and poor people for five months, with Kolkata Police.</p></div>
+      <div class="grid meals">
+        <div class="span-6 stack-4">
+          <figure class="pic pic--wide"><img src="img/programmes/meal-workers.jpg" alt="Mid-day meal cooks gathered with our staff under the mid-day meal banner" width="600" height="400" loading="lazy" data-source="client" data-subject="school kitchen"></figure>
+          <h3>Mid-day meals in 31 schools</h3>
+          <p>We cook a balanced lunch every school day for children in 31 government schools in north and central Kolkata, with the Samagra Shiksha Mission, under the government's PM POSHAN school-meal scheme.</p>
+        </div>
+        <div class="span-6 stack-4">
+          <figure class="pic pic--wide"><img src="img/programmes/maa-queue.jpg" alt="People queueing with plates at a Maa Kitchen stall under a green awning" width="600" height="400" loading="lazy" data-source="client" data-subject="Maa Kitchen queue"></figure>
+          <h3>Maa Kitchen, a meal for ₹5</h3>
+          <p>Since February 2021 our Maa Kitchen counters have served rice, dal, vegetable curry and an egg in 11 wards of Kolkata Municipal Corporation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-terracotta" id="amphan" aria-labelledby="amphan-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-5">
+          <h2 id="amphan-h">Cyclone Amphan relief in the Sundarbans</h2>
+          <p>After Cyclone Amphan hit in May 2020, we reached more than 6,000 people in South 24 Parganas, in Patharpratima, Gosaba and on Sagar Island.</p>
+          <ul class="ticks">
+            <li>223 tarpaulin sheets for broken roofs, with Jana Kalyan Maitri Sangha</li>
+            <li>Health camps on Kumirmari island with doctors of the Indian Medical Association</li>
+            <li>Rations, baby food, medicines, sanitary pads and water-purifying tablets, with help from Dabur India</li>
+          </ul>
+          <a class="btn btn--primary" href="donate.html">Give to relief work<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        </div>
+        <ul class="amphan span-7 start-6">
+          <li><figure class="pic"><img src="img/programmes/amphan-damage.jpg" alt="Fallen palm trees and a flattened hut beside a village path after Cyclone Amphan" width="960" height="700" loading="lazy" data-source="client" data-subject="cyclone damage"></figure></li>
+          <li><figure class="pic"><img src="img/programmes/amphan-tarpaulin.jpg" alt="A tarpaulin sheet tied over a damaged roof in a Sundarbans village" width="400" height="366" loading="lazy" data-source="client" data-subject="tarpaulin roof"></figure></li>
+          <li><figure class="pic"><img src="img/programmes/amphan-supplies.jpg" alt="Maya Foundation workers handing out relief boxes and tarpaulins" width="400" height="366" loading="lazy" data-source="client" data-subject="relief supplies"></figure></li>
+          <li><figure class="pic"><img src="img/programmes/amphan-camp.jpg" alt="A doctor talking with a woman at a relief health camp, a blood pressure monitor on the table" width="852" height="622" loading="lazy" data-source="client" data-subject="relief health camp"></figure></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="events" aria-labelledby="events-h">
+    <div class="wrap">
+      <div class="section-head--split"><div><h2 id="events-h">Recent events at our centres</h2><p>Festivals, training and awareness days with the people we work with, newest first.</p></div><a class="link" href="stories.html">Read their stories<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+      <div class="grid grid--top">
+      <figure class="pic pic--tall span-4"><img src="img/programmes/teachers-day.jpg" alt="Two girls in red dresses giving a gift to their teacher on Teachers' Day at the Nabadisha centre in Ultadanga" width="398" height="880" loading="lazy" data-source="client" data-subject="Teachers' Day at Nabadisha"></figure>
+      <ol class="events span-7 start-6">
+        <li><time datetime="2025-08-05">5 Aug 2025</time><p>Workshop on government schemes with Mera Yuva Bharat, Kolkata (North), at our office</p></li>
+        <li><time datetime="2025-06-16">16–20 Jun 2025</time><p>Premier League Primary Stars course with the British Council, Kolkata</p></li>
+        <li><time datetime="2025-06">Jun 2025</time><p>Yoga Day at our Kalighat, Kulti, Asansol and Santipur shelters and the Bijoygarh hostel</p></li>
+        <li><time datetime="2025-06">Jun 2025</time><p>World Environment Day at our Santipur, Kulti, Asansol and Kalighat shelters</p></li>
+        <li><time datetime="2025-05">May 2025</time><p>Rabindra Jayanti with Nabadisha children at Ultadanga Police Station</p></li>
+        <li><time datetime="2025-04">Apr 2025</time><p>Bengali New Year at the women's shelter and with Nabadisha children</p></li>
+        <li><time datetime="2025-03-09">9 Mar 2025</time><p>Inter-district youth exchange with Nehru Yuva Kendra, Kolkata (North)</p></li>
+        <li><time datetime="2025-03">Mar 2025</time><p>Holi at Bijoygarh, Ultadanga and Santipur, with natural colours made at the Santipur shelter</p></li>
+        <li><time datetime="2025-01-15">15 Jan 2025</time><p>Cervical cancer awareness and screening with IMA Calcutta Metro</p></li>
+      </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<footer class="footer closing footer--dark ground-inverse site-footer" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta give-strip">
+      <div class="give-strip__head">
+        <h2 id="close-h">Give where it's needed most</h2>
+        <p>Donations are tax-exempt under Section 80G. You get the receipt by email.</p>
+      </div>
+      <!-- no script: one click sends donate.html?freq=once|monthly&amount=500..5000 (the pressed button's value), where the payment is made -->
+      <form class="give" action="donate.html" method="get">
+        <fieldset>
+          <legend>How often</legend>
+          <input type="radio" name="freq" id="g-once" value="once" checked><label for="g-once"><span>Once</span></label>
+          <input type="radio" name="freq" id="g-monthly" value="monthly"><label for="g-monthly"><span>Monthly</span></label>
+        </fieldset>
+        <fieldset class="give__amounts">
+          <legend>Amount</legend>
+          <button class="give__amt" type="submit" name="amount" value="500">Donate ₹500</button><button class="give__amt" type="submit" name="amount" value="1000">Donate ₹1,000</button><button class="give__amt" type="submit" name="amount" value="2000">Donate ₹2,000</button><button class="give__amt" type="submit" name="amount" value="5000">Donate ₹5,000</button>
+        </fieldset>
+        <p><a class="link" href="donate.html">Give another amount</a></p>
+      </form>
+    </div>
+    <div class="closing__links">
+      <div class="grid site-footer__grid">
+        <div class="span-4 site-footer__brand">
+          <a class="footer__mark" href="index.html"><img class="logo-tile" src="img/mark.png" alt="" width="94" height="77" loading="lazy">Maya Foundation</a>
+          <p>A registered society in Kolkata since 2001, running shelters, a girls' school and health camps across West Bengal.</p>
+          <!-- shortcut: mailto stand-in until the newsletter service is chosen; swap action for its form address -->
+          <form class="form" id="news" action="mailto:news@mayafoundation.example" method="post" enctype="text/plain" data-endpoint="" novalidate>
+            <div class="field"><label for="n-email">One story a month from our centres</label>
+              <input id="n-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="n-email-err">
+              <p class="field__error" id="n-email-err" hidden>Write an email address with an @, like name@gmail.com.</p></div>
+            <div class="btn-row"><button class="btn btn--secondary" type="submit">Subscribe</button></div>
+            <p class="form__status" role="status" data-form-status></p>
+          </form>
+        </div>
+        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="about.html#profile">Who we are</a></li><li><a href="about.html#governing-body">Governing body</a></li><li><a href="about.html#reports">Annual reports</a></li><li><a href="about.html#partners">Partners</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>What we do</h3><ul><li><a href="programmes.html#shelters">Shelters</a></li><li><a href="programmes.html#school">School for girls</a></li><li><a href="programmes.html#health">Health camps</a></li><li><a href="stories.html">Stories</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Get involved</h3><ul><li><a href="donate.html">Donate</a></li><li><a href="get-involved.html#volunteer">Volunteer</a></li><li><a href="get-involved.html#intern">Internships</a></li><li><a href="contact.html">Contact us</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Reach us</h3><ul><li>Adhar Chandra Das Lane, Kolkata</li><li><a href="tel:+919230810206">+91 92308 10206</a></li><li><a href="https://www.facebook.com/mayafoundation.net/">Facebook</a></li><li><a href="https://www.instagram.com/mayafoundation_ngo/">Instagram</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Maya Foundation &middot; Society reg. S/1L/8159 &middot; NGO Darpan WB/2017/0120309</span>
+        <span><a href="privacy.html">Privacy</a> &nbsp; <a href="terms.html">Terms</a> &nbsp; <a href="refund.html">Refunds</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar ground-inverse" aria-label="Quick actions">
+  <a class="btn btn--primary" href="donate.html">Donate</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="bits.js?v=3"></script>
+<script type="module" src="subnav.js?v=3"></script>
+<script type="module" src="dc.js?v=2"></script>
+</body>
+</html>

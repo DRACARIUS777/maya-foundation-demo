@@ -1,0 +1,241 @@
+/* Maya Foundation: the site's own layer over the design kit (assets/). Every page links it after the kit's
+   stylesheets. Palette A, "Bengal warm": deep teal for the brand grounds, terracotta for one band a page,
+   marigold for giving only, on a bone page. Marigold sits on teal or carries dark ink; on terracotta
+   it is a shape colour, never text (3.25:1). */
+:root {
+  --p-bg: #f2ebdf; --p-surface: #e7dccb; --p-ink: #2b2118; --p-muted: #6b5d52;   /* bone page, never pure white (owner, 2026-12-05) */
+  --p-accent: #f4b223; --p-accent-ink: #2b2118; --p-action: #0e4b50; --p-action-ink: #ffffff;
+  --p-inv-bg: #0e4b50; --p-inv-surface: #155a60; --p-inv-ink: #fbf5ec; --p-inv-muted: #b8d0cc;
+  --p-inv-accent: #f4b223; --p-inv-accent-ink: #2b2118; --p-inv-action: #f4b223; --p-inv-action-ink: #2b2118;
+  /* type: Newsreader for headings, Hanken Grotesk for text (picked over five other pairings on this page, 2026-12-05) */
+  --font-display: "Newsreader", Georgia, serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.018em;
+  --display-tracking-xl: -0.025em;
+}
+
+/* the terracotta band (one a page) */
+.ground-terracotta {
+  --bg: #a6432d; --surface: #b4523b; --ink: #fbf5ec; --muted: #f6dccf; --card: var(--surface);
+  --accent: #f4b223; --accent-ink: #2b2118; --action: #fbf5ec; --action-ink: #a6432d;
+  --line: color-mix(in oklab, #fbf5ec 22%, transparent); --line-strong: color-mix(in oklab, #fbf5ec 40%, transparent);
+  background: var(--bg); color: var(--ink);
+}
+
+/* the footer a step darker than the teal nav, so the page ends on its own ground */
+footer.closing.ground-inverse { --bg: #0b3a3e; --surface: #12484d; }
+
+/* the client's blue logo symbol on a cream tile, so it reads on the teal nav and footer */
+.nav__logo { white-space: nowrap; }   /* the name stays on one line at 1024 */
+.nav__logo img { box-sizing: content-box; padding: 3px; border-radius: var(--r-sm); background: var(--p-bg); }
+.footer .logo-tile { width: 1.1em; height: 1.1em; padding: 0.15em; margin-right: 0.25em; border-radius: var(--r-sm); background: var(--p-bg); object-fit: contain; }
+
+/* the giving form in every footer: once or monthly as radio chips, four one-click amounts.
+   No script: the pressed button sends donate.html?freq=once|monthly&amount=500..5000 */
+.give { display: grid; gap: var(--s-5); }
+.give fieldset { position: relative; border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.give legend { font: 500 var(--t-small)/1.4 var(--font-text); margin-bottom: var(--s-3); padding: 0; }
+.give input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.give label, .give__amt { display: inline-grid; place-items: center; min-width: 96px; height: var(--btn-h); padding: 0 var(--s-5);
+  border: 1px solid var(--line-strong); border-radius: var(--r-btn); font: 500 var(--t-body)/1 var(--font-text); cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease; }
+.give label:hover { border-color: var(--ink); }
+.give__amt { background: var(--surface); color: var(--ink); width: 100%; }
+.give__amt:hover, .give__amt:focus-visible { background: var(--p-accent); border-color: var(--p-accent); color: var(--p-accent-ink); }
+.give__amt:active { transform: translateY(1px); }
+.give input:checked + label { background: var(--p-accent); border-color: var(--p-accent); color: var(--p-accent-ink); }
+.give input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+.give fieldset.give__amounts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+/* How often: one two-way switch, both halves equal, the choice a quiet cream fill. Marigold stays for the gift
+   buttons, so "Once" never reads as the thing to press (user, 2026-12-07) */
+.give fieldset:not(.give__amounts) { gap: 0; }
+.give fieldset:not(.give__amounts) label { min-width: 112px; border-radius: 0; }
+.give fieldset:not(.give__amounts) label:first-of-type { border-radius: var(--r-btn) 0 0 var(--r-btn); }
+.give fieldset:not(.give__amounts) label:last-of-type { margin-left: -1px; border-radius: 0 var(--r-btn) var(--r-btn) 0; }
+.give fieldset:not(.give__amounts) input:checked + label { background: #fbf5ec; border-color: #fbf5ec; color: #2b2118; position: relative; }
+
+/* the newsletter in every footer: the email field and its button on one row */
+#news { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+#news > .btn-row { grid-column: auto; }
+
+@media (max-width: 639px) {
+  .give label { min-width: 0; flex: 1 1 40%; }
+  .give__amt { padding: 0 var(--s-2); white-space: nowrap; }
+  .footer__legal > span { flex-basis: 100%; }
+}
+
+/* the footer wordmark on one line in Newsreader (wider than the kit's 48px allows in four columns) */
+.footer .footer__mark { font-size: clamp(30px, 2.6vw, 38px); white-space: nowrap; }
+
+/* ------------------------------------------------------------------ the header: a slim top bar (80G, phone,
+   email, socials) over the main bar with the About and What we do panels and two buttons. Desktop only for the
+   top bar; tablets and phones keep the kit's single bar and sheet. */
+@media (min-width: 1024px) { :root { --nav: 112px; } }
+.site-nav { display: flex; flex-direction: column; }
+.nav__top { display: none; }
+@media (min-width: 1024px) {
+  .nav__top { display: block; height: 40px; background: #0b3a3e; color: var(--p-inv-muted); border-bottom: 1px solid rgb(251 245 236 / .08); font: 400 13px/1 var(--font-text); }
+  .nav__top-in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); }
+  .nav__note { display: flex; align-items: center; gap: var(--s-2); color: var(--p-inv-ink); }
+  .nav__note .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--p-accent); }
+  .nav__contact { display: flex; gap: var(--s-5); margin: 0; padding: 0; list-style: none; }
+  .nav__contact a { color: var(--p-inv-muted); transition: color 160ms ease; }
+  .nav__contact a:hover { color: var(--p-accent); }
+  .site-nav .nav__bar { height: 72px; }
+}
+/* the words as soft pills that light on hover; the open panel's word stays lit */
+.site-nav .nav__link { padding: 0 var(--s-3); height: 40px; border-radius: 999px; transition: background-color 160ms ease, color 160ms ease; }
+.site-nav .nav__item:hover > .nav__link, .site-nav .nav__item:focus-within > .nav__link { background: rgb(251 245 236 / .1); }
+.site-nav .nav__link::before { display: none; }
+/* Volunteer: the second button, an outline beside the marigold Donate */
+.nav__ghost { display: inline-flex; align-items: center; height: var(--btn-h); padding: 0 var(--s-5); border-radius: var(--r-btn);
+  border: 1px solid rgb(251 245 236 / .45); color: var(--p-inv-ink); font: 500 15px/1 var(--font-text); transition: border-color 160ms ease, background-color 160ms ease; }
+.nav__ghost:hover { border-color: var(--p-inv-ink); background: rgb(251 245 236 / .08); }
+.nav__ghost:active, .site-nav .btn:active { transform: translateY(1px); }
+@media (min-width: 1024px) and (max-width: 1279px) { .nav__ghost { display: none; } .site-nav .nav__link { padding: 0 var(--s-2); } }
+@media (max-width: 1023px) { .nav.is-open .nav__ghost { justify-content: center; height: 48px; border-color: var(--line-strong); color: var(--ink); } }
+/* tablets and phones: the name centred in the bar, no Donate there (the hero, the sheet and the phone's foot bar
+   carry it), and the menu button a solid cream tile so it reads as the way in */
+@media (max-width: 1023px) {
+  .site-nav .nav__bar { position: relative; }
+  .site-nav .nav__logo { position: absolute; left: 50%; transform: translateX(-50%); }
+  .site-nav:not(.is-open) .nav__actions { display: none; }
+  .site-nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; }   /* the kit pulls it to 0 beside its Donate */
+  .site-nav .nav__toggle { width: 48px; height: 48px; border: 0; background: var(--p-inv-ink); color: var(--p-inv-bg); transition: background-color 160ms ease; }
+  .site-nav .nav__toggle:hover { background: #fff; }
+  .site-nav .nav__toggle:active { transform: translateY(1px); }
+  .site-nav .nav__toggle svg { width: 22px; height: 22px; }
+  .site-nav .nav__toggle path { stroke-width: 2; }
+}
+/* the panels on the page's bone ground, a marigold rule on top */
+.site-nav .nav__menu { border-top: 3px solid var(--p-accent); box-shadow: 0 24px 48px -32px rgb(43 33 24 / .45); }
+.site-nav .menu-col a { padding: var(--s-2) var(--s-3); margin-inline: calc(-1 * var(--s-3)); border-radius: var(--r-sm); transition: background-color 160ms ease; }
+.site-nav .menu-col a:hover { background: var(--p-surface); color: var(--p-ink); }
+
+/* ------------------------------------------------------------------ sections size to their content (the owner's
+   call over the kit's one-screen rule): even padding, no empty bands. The hero stays one screen; the gifts track
+   keeps the length its scroll needs. */
+main > section.section:not(.hero):not(.sc) { height: auto; min-height: 0; padding-block: 112px; }
+@media (max-width: 639px) { main > section.section:not(.hero):not(.sc) { padding-block: 72px calc(72px + var(--bar)); } }
+
+/* ------------------------------------------------------------------ the footer: a giving strip in a panel, then
+   the brand, four link columns and one legal line. Content height, no empty screen. */
+footer.closing.site-footer { height: auto; min-height: 0; padding: 96px 0 calc(var(--s-6) + var(--bar)); }
+.site-footer > .wrap { display: grid; gap: 80px; height: auto; }
+.give-strip { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-7) var(--gutter); align-items: start;
+  padding: var(--s-7); border-radius: var(--r-lg); background: var(--p-inv-surface); border: 1px solid rgb(251 245 236 / .1); }
+.give-strip__head { display: grid; gap: var(--s-3); }
+.give-strip__head h2 { font-size: clamp(30px, 2.6vw, 40px); }
+.give-strip__head p { color: var(--muted); max-width: 36ch; }
+.give-strip .give { gap: var(--s-4); }
+.give-strip .give fieldset.give__amounts { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--s-3); }
+.give-strip .give__amt { background: rgb(11 58 62 / .55); padding: 0 var(--s-3); white-space: nowrap; }
+.give-strip .give__amt:is(:hover, :focus-visible) { background: var(--p-accent); }   /* after the dark rest state, or hover kept the dark ground under dark ink and the label vanished */
+.site-footer .closing__links { display: block; height: auto; }
+.site-footer__grid { row-gap: var(--s-7); }
+.site-footer__brand { display: grid; gap: var(--s-4); align-content: start; }
+.site-footer__brand > p { color: var(--muted); max-width: 40ch; }
+.site-footer .footer__col h3 { font: 500 var(--t-label)/1.4 var(--font-text); color: var(--muted); margin-bottom: var(--s-3); }
+.site-footer .footer__col ul { display: grid; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.site-footer .footer__col a:hover { color: var(--p-accent); }
+.site-footer .footer__legal { margin-top: var(--s-7); padding-top: var(--s-5); border-top: 1px solid rgb(251 245 236 / .12); color: var(--muted); font-size: var(--t-small); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3); }
+@media (max-width: 1023px) {
+  .give-strip { grid-template-columns: minmax(0, 1fr); padding: var(--s-6); }
+  .give-strip .give fieldset.give__amounts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) { footer.closing.site-footer { padding-top: 64px; } .site-footer > .wrap { gap: 56px; } .give-strip { padding: var(--s-5); } }
+
+/* ------------------------------------------------------------------ the photo hero (home, about): full bleed, the words over a
+   teal veil on desktop; on tablets and phones the photograph on top and the words on teal below it */
+  .hero--photo { position: relative; overflow: clip; }   /* the settling photograph never spills past the screen */
+  .hero--photo > .hero__bg { animation: hero-settle 1800ms cubic-bezier(.2, .7, .2, 1) both; }
+  @keyframes hero-settle { from { transform: scale(1.08); } to { transform: none; } }
+  @media (min-width: 1024px) {
+    .hero--photo::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background: linear-gradient(90deg, rgb(14 75 80 / .94) 0%, rgb(14 75 80 / .86) 40%, rgb(14 75 80 / .35) 62%, rgb(14 75 80 / 0) 78%); }
+  }
+  /* marigold Donate over the photograph and on the teal ground below it */
+  .hero--photo .btn-row { --action: var(--p-inv-action); --action-ink: var(--p-inv-action-ink); }
+  /* tablet and phone: the photograph on top, the words under it on the teal ground */
+  /* at least one screen, and it grows when a short screen (a 720px laptop, a tablet with the photograph stacked
+     over the words) cannot hold the words, buttons and ticker; the kit only lets it grow under 640 */
+  main > .hero--photo { height: auto; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; }   /* grid: the words still fill a tall screen, ticker at the foot */
+  main > .hero--photo > .wrap { height: auto; }
+  @media (max-width: 1023px) {
+    .hero--photo.ground-inverse, .hero--photo.ground-inverse[data-tone] { background: var(--p-inv-bg); color: var(--p-inv-ink);
+      --ink: var(--p-inv-ink); --muted: var(--p-inv-muted); --line: color-mix(in oklab, var(--p-inv-ink) 22%, transparent); --line-strong: color-mix(in oklab, var(--p-inv-ink) 40%, transparent); }
+    html[data-buttons="arrow"] .hero--photo.ground-inverse[data-tone="dark"] .btn--secondary { color: var(--p-inv-ink); text-decoration-color: rgb(251 245 236 / .6); }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero--photo > .hero__bg { animation: none; } }
+
+/* ------------------------------------------------------------------ section headings: a size up and a step heavier than
+   the kit's, dark ink on the bone page, under a short rule (terracotta on bone, marigold on the teal and terracotta grounds) */
+main h2 { font-size: clamp(34px, 2.2vw + 22px, 56px); font-weight: 500; line-height: 1.05; letter-spacing: -0.028em; color: var(--h2-ink, var(--p-ink)); }
+main h2 { position: relative; }
+main h2::before { content: ""; position: absolute; left: 0; top: -0.5em; width: 56px; height: 4px; border-radius: 2px; background: var(--h2-rule, #a6432d); }   /* above the text box, so a split's columns still start level */
+main :is(.ground-inverse, .ground-terracotta) h2 { --h2-ink: var(--ink); --h2-rule: var(--p-accent); }
+
+/* ------------------------------------------------------------------ "On this page" bar (about, programmes): sticks under the
+   header on a grained paper strip with a lit top edge; the section in view lights its link as a marigold pill */
+.subnav { position: sticky; top: var(--nav); z-index: 20; backdrop-filter: blur(10px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .13 0 0 0 0 .09 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"), linear-gradient(180deg, rgb(247 241 231 / .96), rgb(236 227 212 / .96));
+  border-bottom: 1px solid rgb(43 33 24 / .14);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .75), 0 12px 24px -20px rgb(43 33 24 / .55); }
+.subnav ul { position: relative; display: flex; gap: var(--s-1); margin: 0; padding: var(--s-2) 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.subnav ul::-webkit-scrollbar { display: none; }
+.subnav a { display: inline-flex; align-items: center; height: 40px; padding: 0 var(--s-4); border-radius: 999px; white-space: nowrap;
+  font: 500 var(--t-small)/1 var(--font-text); color: var(--p-muted); transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease; }
+.subnav a:focus-visible { border-radius: 999px; outline-offset: 2px; }
+.subnav a:hover { color: var(--p-ink); background: rgb(43 33 24 / .06); box-shadow: inset 0 0 0 1px rgb(43 33 24 / .1); }
+.subnav a[aria-current="true"] { color: var(--p-accent-ink);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .13 0 0 0 0 .09 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"), linear-gradient(180deg, #f8c552, #eca61a);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), inset 0 -1px 0 rgb(120 70 0 / .25), 0 6px 14px -8px rgb(166 67 45 / .6); }
+/* the sliding highlight (subnav.js): one drop that moves between links. Its two edges are separate lengths, so the
+   leading edge can run ahead and the trailing one catch up; it squashes a little as it lands */
+@property --l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.subnav ul.has-ink a { position: relative; z-index: 1; }
+.subnav ul.has-ink a[aria-current="true"] { background: none; box-shadow: none; transition: color 200ms ease 120ms; }
+.subnav__ink { position: absolute; z-index: 0; left: var(--l); width: calc(var(--r) - var(--l)); border-radius: 999px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .13 0 0 0 0 .09 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"), linear-gradient(180deg, #f8c552, #eca61a);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), inset 0 -1px 0 rgb(120 70 0 / .25), 0 6px 14px -8px rgb(166 67 45 / .6);
+  opacity: 0; scale: .6; transition: opacity 220ms ease, scale 320ms cubic-bezier(.22, 1, .36, 1); }
+.subnav__ink.is-on { opacity: 1; scale: 1; }
+.subnav__ink[data-dir="right"] { transition: --r 320ms cubic-bezier(.3, .8, .2, 1), --l 560ms cubic-bezier(.65, 0, .25, 1) 60ms, opacity 220ms ease, scale 320ms ease; }
+.subnav__ink[data-dir="left"] { transition: --l 320ms cubic-bezier(.3, .8, .2, 1), --r 560ms cubic-bezier(.65, 0, .25, 1) 60ms, opacity 220ms ease, scale 320ms ease; }
+.subnav__ink.is-moving { animation: ink-squash 620ms cubic-bezier(.3, .7, .3, 1); }
+@keyframes ink-squash { 0% { transform: none; } 35% { transform: scaleY(.8); } 70% { transform: scaleY(1.06); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .subnav__ink, .subnav__ink[data-dir] { transition: opacity 1ms; animation: none; } }
+
+@media (prefers-reduced-motion: reduce) { .subnav a { transition: none; } }
+
+/* ------------------------------------------------------------------ type and browser surfaces (impeccable audit, 2026-12-07)
+   a page hero's headline is a sentence, so it sits a size below the home hero's and leaves the photograph room */
+.hero.hero--page h1 { font-size: clamp(40px, 2.4vw + 20px, 60px); line-height: 1.04; }
+main p, main li { text-wrap: pretty; }   /* no one-word last lines */
+main :is(h1, h2, h3) { text-wrap: balance; }
+::placeholder { color: var(--p-muted); opacity: 1; }   /* 6:1 on the form's paper; the browser grey was 4.4:1 */
+::selection { background: #f6dccf; color: #2b2118; }   /* a terracotta wash, not the system blue */
+.ground-inverse ::selection { background: #f4b223; color: #2b2118; }
+html { accent-color: #0e4b50; caret-color: #a6432d; scrollbar-color: #b9ab98 #ebe2d2; }
+main a { text-underline-offset: .18em; text-decoration-thickness: 1px; }
+
+/* GlareHover on the inner pages' photographs (home and about keep their own rules): a soft light streak crosses the
+   photo on hover, or when its card link has focus, and slides back as the pointer leaves. Each box is already
+   overflow-hidden and positioned on its page */
+:is(.pic, .dc__card, .goes figure)::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
+  background: linear-gradient(-45deg, transparent 60%, rgb(255 250 240 / .4) 70%, transparent 100%) no-repeat;
+  background-size: 250% 250%; background-position: -100% -100%; mix-blend-mode: screen; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.pic, .dc__card, .goes figure)::after { transition: background-position 650ms cubic-bezier(.2, 0, 0, 1); }
+  :is(.pic, .dc__card, .goes figure):hover::after, a:is(:hover, :focus-visible) :is(.pic, .goes figure)::after { background-position: 100% 100%; }
+}
+
+/* ------------------------------------------------------------------ every page hero but Home's: one size on all of them.
+   Desktop: Donate's gift card sets the floor (160 nav + 554 card + 64 = 778), so no page grows past the others.
+   Tablet and phone: the same photograph height, and room for the longest words, so the teal ends at the same place. */
+@media (min-width: 1024px) { main > .hero.hero--page { min-height: max(86svh, 780px); } }
+@media (max-width: 1023px) { main > .hero.hero--page { min-height: 0; } .hero--page .hero__text { min-height: 21rem; } }
+@media (max-width: 639px) { .hero--page .hero__text { min-height: 26rem; } }
+@media (max-width: 639px) and (min-height: 701px) { .hero--page { --photo: 32svh; } }

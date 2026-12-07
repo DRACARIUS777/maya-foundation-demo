@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><!-- demo only: remove on every page at launch (LAUNCH.md) -->
+<title>Stories from our centres: children, families and shelter residents | Maya Foundation</title>
+<meta name="description" content="The children, parents and shelter residents Maya Foundation works with in Kolkata and West Bengal, and what changed for them: a prize, a first place in class, a home off the street, a job and a pension.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stories from our centres | Maya Foundation">
+<meta property="og:description" content="A prize for a drawing, a first place in class, a bed off the street: the people behind our work in Kolkata.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<meta name="theme-color" content="#0e4b50">
+<!-- <link rel="canonical" href="https://mayafoundation.net/stories.html"> once the new site is live on the domain -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="stories">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&family=Hanken+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="site.css?v=22">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<!-- page CSS: the shorter photo hero and the on-this-page bar (as on Programmes), the opening statement, the three
+     featured stories (a scene photograph with the person's own snapshot pinned on it), the terracotta giving band and
+     the list of more stories -->
+<style>
+  .hero--page .hero__bg { --ly-pos: 62% 6%; }
+
+  main > section[id], .cards li[id] { scroll-margin-top: calc(var(--nav) + 64px); }
+
+  /* the opening statement (word-highlight): terracotta for the strong words, since marigold is kept for giving */
+  .statement p { max-width: 24ch; }
+  .statement strong, .statement.mo-wh strong .mo-w.is-on { color: #a6432d; }
+
+  /* a featured story: the scene photograph, the person's own snapshot pinned over its corner like a print */
+  .pic { position: relative; overflow: hidden; margin: 0; border-radius: var(--r-md); background: var(--p-surface); aspect-ratio: 3 / 2;
+    box-shadow: 0 0 0 1px rgb(43 33 24 / .1), 0 18px 36px -24px rgb(43 33 24 / .55); }
+  .pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 700ms cubic-bezier(.2, .8, .2, 1); }
+  .pic:hover img { transform: scale(1.03); }
+  .story__pics { position: relative; padding-bottom: var(--s-8); }
+  .story__pics .pic { width: 88%; }
+  .story__own { position: absolute; right: 0; bottom: 0; width: min(46%, 300px); margin: 0; padding: 8px 8px 0; background: #fdf8f0; border-radius: 4px;
+    rotate: 2.5deg; box-shadow: 0 2px 6px rgb(43 33 24 / .12), 0 28px 48px -24px rgb(43 33 24 / .6); transition: rotate 400ms cubic-bezier(.2, .8, .2, 1); }
+  .story__own img { display: block; width: 100%; height: auto; aspect-ratio: 346 / 200; object-fit: cover; border-radius: 2px; }
+  .story__own figcaption { padding: var(--s-2) 2px var(--s-2); font: 500 var(--t-label)/1.2 var(--font-text); color: var(--p-muted); }
+  .story__pics:hover .story__own { rotate: 0deg; }
+  .story--flip .story__pics .pic { margin-left: auto; }
+  .story--flip .story__own { right: auto; left: 0; rotate: -2.5deg; }
+  .story__tag { font: 500 var(--t-small)/1.4 var(--font-text); color: var(--p-muted); }
+  /* each story sits on its own card: a lighter paper than the page, edged and lifted a little */
+  .story .grid, .cards > li { background: #f9f3e9; border-radius: var(--r-lg); box-shadow: 0 0 0 1px rgb(43 33 24 / .08), 0 28px 56px -40px rgb(43 33 24 / .55);
+    transition: translate 300ms cubic-bezier(.2, .8, .2, 1), box-shadow 300ms ease; }
+  .story .grid { align-items: center; padding: clamp(20px, 3vw, 48px); }
+  .story .grid:hover, .cards > li:hover { translate: 0 -3px; box-shadow: 0 0 0 1px rgb(43 33 24 / .1), 0 36px 64px -40px rgb(43 33 24 / .6); }
+  .section.story + .section.story { padding-top: 0; }
+
+  /* from the field and in the news: three cards to a row, a photograph or a film over the words */
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin: 0; padding: 0; list-style: none; }
+  .cards > li { display: grid; align-content: start; gap: var(--s-3); padding: var(--s-4) var(--s-4) var(--s-5); }
+  .cards .pic, .cards .vid { aspect-ratio: 4 / 3; margin-bottom: var(--s-2); }
+  .cards h3 { font: var(--display-weight) clamp(22px, 1.7vw, 26px)/1.2 var(--font-display); letter-spacing: var(--display-tracking); }
+  .cards > li > p:not(.story__tag) { font-size: var(--t-small); }
+  .cards .link { width: fit-content; margin-top: var(--s-1); }
+  #news .vid { aspect-ratio: 16 / 9; }
+
+  /* a film: our own clips play in place; Facebook and YouTube load only when the visitor presses play */
+  .vid { position: relative; overflow: hidden; border-radius: var(--r-md); background: #0b3a3e; box-shadow: 0 0 0 1px rgb(43 33 24 / .1); }
+  .vid :is(video, iframe, img) { display: block; width: 100%; height: 100%; border: 0; }
+  .vid video { object-fit: contain; }
+  .vid img { object-fit: cover; }
+  .vid__load { position: absolute; inset: 0; display: grid; place-items: center; padding: 0; border: 0; background: none; color: #fbf5ec; cursor: pointer; }
+  .vid__load img { position: absolute; inset: 0; }
+  .vid__btn { position: relative; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: rgb(251 245 236 / .92);
+    box-shadow: 0 10px 30px -10px rgb(0 0 0 / .6); transition: scale 200ms cubic-bezier(.2, .8, .2, 1); }
+  .vid__btn svg { width: 26px; height: 26px; margin-left: 3px; fill: #0e4b50; }
+  .vid__load:hover .vid__btn { scale: 1.08; }
+  .vid__load:focus-visible { outline: 3px solid var(--p-accent); outline-offset: -3px; }
+
+  .ground-terracotta .btn--primary { --action: var(--p-accent); --action-ink: var(--p-accent-ink); }
+  .give-band .grid { align-items: center; }
+  .give-band__pic { aspect-ratio: 4 / 3; rotate: 1.5deg; box-shadow: 0 0 0 6px #fbf5ec, 0 30px 60px -30px rgb(20 10 5 / .7); }
+
+  /* the opening statement (its snapshot strip was dropped 2026-12-07: each snapshot is already in its story below) */
+  main > .statement > .wrap.statement__in { display: grid;   /* beats the kit's flex column on a section's .wrap */
+    grid-template-columns: minmax(0, 1fr); gap: var(--gutter); align-items: center; }
+
+  /* one sand band, so the field reports read as their own part of the page */
+  .ground-sand { background: #ebe2d2; }
+  .ground-sand .cards > li { background: #f7f1e6; }
+
+
+  @media (max-width: 1023px) {
+    .story__pics { margin-top: var(--s-6); }
+    .story--flip .story__pics { order: 2; }
+    .give-band__pic { margin-top: var(--s-7); }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 639px) {
+    .story__pics .pic { width: 100%; }
+    .story__own { width: 58%; }
+    .cards { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { .pic img, .story__own, .story .grid, .cards > li, .vid__btn { transition: none; } .pic:hover img { transform: none; } .story .grid:hover, .cards > li:hover { translate: none; } }
+</style>
+
+
+</head>
+<body>
+<!-- kind: service (site-kind other), a Kolkata charity's stories page. deal: palette A "Bengal warm" (teal, terracotta for the
+     one giving band, marigold for giving only, bone page), Newsreader + Hanken Grotesk, the photo hero of Programmes,
+     nav-centre with the tone bar, the giving footer. moment: word-highlight on the opening statement (scrubbed, not pinned). -->
+<header class="nav nav--centre nav--tone site-nav">
+  <div class="nav__top">
+    <div class="wrap nav__top-in">
+      <p class="nav__note"><span class="dot" aria-hidden="true"></span>Donations are tax-exempt under Section 80G</p>
+      <ul class="nav__contact" aria-label="Contact">
+        <li><a href="tel:+919230810206">+91 92308 10206</a></li>
+        <li><a href="mailto:mayacharity@gmail.com">mayacharity@gmail.com</a></li>
+        <li><a href="https://www.facebook.com/mayafoundation.net/">Facebook</a></li>
+        <li><a href="https://www.instagram.com/mayafoundation_ngo/">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="index.html"><img src="img/mark.png" alt="" width="94" height="77">Maya Foundation</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="about.html">About <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Who we are</p>
+              <a href="about.html#profile">Profile<span>Registered in Kolkata in 2001</span></a>
+              <a href="about.html#history">History<span>From Kolkata's slums to rural Bengal</span></a>
+              <a href="about.html#mission">Vision and mission<span>What we work towards</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">People</p>
+              <a href="about.html#secretary">From the secretary<span>This year's letter</span></a>
+              <a href="about.html#governing-body">Governing body<span>Our elected committee</span></a>
+              <a href="about.html#team">Organisation chart<span>Who runs each programme</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Accountability</p>
+              <a href="about.html#reports">Annual reports<span>Every year from 2017</span></a>
+              <a href="about.html#audit">Audit reports<span>Our audited accounts</span></a>
+              <a href="about.html#partners">Partners and donors<span>Who we work with</span></a>
+            </div>
+            <a class="menu-card span-3" href="about.html#registrations">
+              <div class="panel"><img class="frame__img" src="img/menu-about.jpg" alt="Residents and staff of our shelter for homeless women with their banners on a Kolkata street" width="800" height="480" loading="lazy" data-source="client" data-subject="staff on an enrolment drive"></div>
+              <span class="t-card">Registered and audited</span>
+              <span class="t-small muted">80G, 12AA and NGO Darpan</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item">
+        <a class="nav__link" href="programmes.html">What we do <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Programmes</p>
+              <a href="programmes.html#shelters">Shelters<span>Beds, meals and health checks</span></a>
+              <a href="programmes.html#school">School for girls<span>100 girls live and study</span></a>
+              <a href="programmes.html#nabadisha">Nabadisha centre<span>Coaching with Kolkata Police</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">More programmes</p>
+              <a href="programmes.html#women">Skills for women<span>Certified courses and livestock</span></a>
+              <a href="programmes.html#health">Health camps<span>Check-ups in slums and villages</span></a>
+              <a href="programmes.html#meals">Mid-day meals<span>Lunch in 31 schools</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Through the year</p>
+              <a href="programmes.html#events">Events and celebrations<span>Festivals, camps and drives</span></a>
+              <a href="programmes.html#amphan">Cyclone Amphan relief<span>6,000+ people reached</span></a>
+              <a href="stories.html">Success stories<span>The people behind the work</span></a>
+            </div>
+            <a class="menu-card span-3" href="programmes.html#shelters">
+              <div class="panel"><img class="frame__img" src="img/menu-shelter.jpg" alt="The Maya Foundation shelter for urban homeless people in Jadavpur" width="400" height="400" loading="lazy" data-source="client" data-subject="shelter building"></div>
+              <span class="t-card">Seven city shelters</span>
+              <span class="t-small muted">Run with the state from 2012</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="stories.html" aria-current="page">Stories</a></div>
+      <div class="nav__item"><a class="nav__link" href="get-involved.html">Get involved</a></div>
+      <div class="nav__item"><a class="nav__link" href="contact.html">Contact</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__ghost" href="get-involved.html#volunteer">Volunteer</a>
+      <a class="btn btn--primary" href="donate.html">Donate</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--photo hero--page ground-inverse" data-enter data-calm="left" data-box="none" data-tone="dark" aria-labelledby="hero-h">
+    <img class="hero__bg" src="img/stories/hero.jpg" alt="Girls from our residential school at Bijoygarh in yellow saris, their cheeks painted with colour for Holi 2025" width="960" height="720" fetchpriority="high" data-source="client" data-subject="girls of the residential school at Holi">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">Stories from our centres</h1>
+        <p class="hero__lead">A prize for a drawing, a first place in class, a bed off the street. These are some of the children, parents and shelter residents we work with, and what changed for them.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="donate.html">Donate<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#abhijit">Read the stories</a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <nav class="subnav" aria-label="On this page">
+    <div class="wrap"><ul>
+      <li><a href="#abhijit">Abhijit</a></li>
+      <li><a href="#abhishek">Abhishek</a></li>
+      <li><a href="#nazia">Nazia</a></li>
+      <li><a href="#more">More stories</a></li>
+      <li><a href="#field">From the field</a></li>
+      <li><a href="#news">In the news</a></li>
+    </ul></div>
+  </nav>
+
+  <!-- word-highlight (dealt moment): the statement's words turn to ink as it crosses the screen; scrubbed to the scroll, never pinned -->
+  <section class="section statement" data-moment="word-highlight" aria-label="Introduction">
+    <div class="wrap statement__in"><p class="mo-wh__text">Behind every figure in our reports is a person. Here are <strong>some of them</strong>: a boy with a prize, a girl who came first, a man who no longer begs, a mother who got home safely.</p></div>
+  </section>
+
+  <section class="section story" id="abhijit" aria-labelledby="abhijit-h">
+    <div class="wrap"><div class="grid">
+      <div class="story__pics span-7">
+        <figure class="pic"><img src="img/stories/handprints.jpg" alt="Children's handprints in bright paint on sheets of paper at our centre in Ultadanga" width="600" height="400" loading="lazy" data-source="client" data-subject="children's handprint paintings"></figure>
+        <figure class="story__own"><img src="img/stories/abhijit.jpg" alt="Abhijit in a blue cap beside a woman in a sari at a school sports ground" width="346" height="200" loading="lazy" data-source="client" data-subject="Abhijit"><figcaption>Abhijit, in the blue cap</figcaption></figure>
+      </div>
+      <div class="span-5 start-8 stack-4">
+        <h2 id="abhijit-h">Abhijit, 8, wins first prize for drawing</h2>
+        <p class="story__tag">Mayar Khela, Ultadanga</p>
+        <p>Abhijit's father works as a fruit-seller's helper in Muchi Bazaar, in the Ultadanga area of Kolkata, and his mother was often unwell at home. In 2017 he joined Mayar Khela, our art and music classes.</p>
+        <p>Our teachers saw how much he loved to draw and gave him the time and the colours. On 19 January 2019, while he was in Class 2 at Sarada Prasad Vidyalaya, he won first prize in his group in the “Clean City Green City” drawing contest held by Ultadanga Police Station.</p>
+        <a class="link" href="programmes.html#women">About Mayar Khela<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section story story--flip" id="abhishek" aria-labelledby="abhishek-h">
+    <div class="wrap"><div class="grid">
+      <div class="span-5 stack-4">
+        <h2 id="abhishek-h">Abhishek comes fourth in his Class 9 exams</h2>
+        <p class="story__tag">Nabadisha centre, Ultadanga</p>
+        <p>Abhishek's father is a washerman in Ultadanga and his mother a domestic worker. He was a bright student at Sarvodaya Vidyalaya, but there was no one at home who could help him with his lessons.</p>
+        <p>He came every evening to Nabadisha, the after-school centre we run with Kolkata Police, where our teachers helped him study. He came fourth in his Class 9 final exams and moved up to Class 10.</p>
+        <a class="link" href="programmes.html#nabadisha">About Nabadisha<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <div class="story__pics span-7 start-6">
+        <figure class="pic"><img src="img/stories/nabadisha-holi.jpg" alt="Children and teachers of the Nabadisha centre in Ultadanga, their hands and faces coloured for Holi" width="600" height="400" loading="lazy" data-source="client" data-subject="Holi at Nabadisha"></figure>
+        <figure class="story__own"><img src="img/stories/abhishek.jpg" alt="Abhishek and two other boys holding gift boxes in front of the Nabadisha centre's banner" width="346" height="200" loading="lazy" data-source="client" data-subject="Abhishek"><figcaption>Abhishek and friends at Nabadisha</figcaption></figure>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section story" id="nazia" aria-labelledby="nazia-h">
+    <div class="wrap"><div class="grid">
+      <div class="story__pics span-7">
+        <figure class="pic"><img src="img/stories/meal-handover.jpg" alt="A girl taking a packed school meal from our staff at a school doorway" width="600" height="400" loading="lazy" data-source="client" data-subject="mid-day meal"></figure>
+        <figure class="story__own"><img src="img/stories/nazia.jpg" alt="Nazia in a red headscarf beside her daughter" width="346" height="200" loading="lazy" data-source="client" data-subject="Nazia"><figcaption>Nazia and her daughter</figcaption></figure>
+      </div>
+      <div class="span-5 start-8 stack-4">
+        <h2 id="nazia-h">Nazia finds work in our kitchen</h2>
+        <p class="story__tag">Mid-day meals, Rajabazar</p>
+        <p>Nazia lives in Rajabazar, Kolkata. Her husband could not support the family, and the little help she got did not go far.</p>
+        <p>In 2014 we began cooking mid-day meals for schools with the Sarva Shiksha Mission, and Nazia came to work in the kitchen. Her children ate the school lunch and she had regular health check-ups. In 2017 one of her daughters was found to have cancer, and we helped Nazia get her treatment in time.</p>
+        <a class="link" href="programmes.html#meals">About our meals<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section ground-terracotta give-band" aria-labelledby="give-h">
+    <div class="wrap"><div class="grid">
+      <div class="span-6 stack-5">
+        <h2 id="give-h">Help write the next story</h2>
+        <p>Each of these stories began with a place at one of our centres: a teacher after school, a bed for the night, a job in a kitchen. Your gift keeps those places open. Donations are tax-exempt under Section 80G.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="donate.html">Donate<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="get-involved.html#volunteer">Volunteer</a></div>
+      </div>
+      <figure class="pic give-band__pic span-5 start-8"><img src="img/stories/give-certificates.jpg" alt="Girls from our residential school holding up their certificates on Independence Day 2024, with staff and volunteers behind them" width="600" height="450" loading="lazy" data-source="client" data-subject="girls with certificates"></figure>
+    </div></div>
+  </section>
+
+  <section class="section" id="more" aria-labelledby="more-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="more-h">More stories from our shelters and school</h2><p>From our residential school at Bijoygarh, the Nabadisha centre, our shelters for homeless people and our own staff.</p></div>
+      <ul class="cards">
+        <li id="sneha"><figure class="pic"><img src="img/stories/hostel-yoga.jpg" alt="Girls of the residential school sitting cross-legged in rows during a yoga class" width="800" height="535" loading="lazy" data-source="client" data-subject="yoga at the residential school"></figure>
+          <h3>Sneha comes first in her class</h3><p class="story__tag">Residential school, Bijoygarh</p>
+          <p>Sneha studied up to Class 4 in Kakdwip, until trouble at home stopped her schooling; her mother works as a domestic helper. The Sarva Shiksha Mission referred her to our residential school in Jadavpur. She came first in her class in the Class 7 final exams, and joins in the school's sport and festivals too.</p></li>
+        <li id="suryakanta"><figure class="pic"><img src="img/stories/suryakanta.jpg" alt="A boy sitting cross-legged on a mat, drawing, at the Kolkata Police sports day" width="600" height="400" loading="lazy" data-source="client" data-subject="sit-and-draw contest"></figure>
+          <h3>Suryakanta, 13, wins a drawing prize</h3><p class="story__tag">Nabadisha centre, Ultadanga</p>
+          <p>At the annual sports of Kolkata Police's Community Policing Wing, at the Bodyguard Lines on 22 February 2020, children from our Nabadisha centres ran races and drew pictures. Suryakanta, 13, from our Ultadanga centre, won first prize in the sit-and-draw contest.</p></li>
+        <li id="shakil"><figure class="pic"><img src="img/stories/shakil.jpg" alt="Shakil holding up his certificate under the Maya Foundation sign" width="346" height="200" loading="lazy" data-source="client" data-subject="Shakil"></figure>
+          <h3>Shakil finds a home and a trade</h3><p class="story__tag">Shelter for men, Rajabazar</p>
+          <p>Our staff met Shakil, who has a disability, near Sealdah Station and brought him to our shelter for men. There he trained for a year in housekeeping with the Nishtha Institute, recognised by the National Skill Development Corporation, for a certificate from the Ministry of Social Justice and Empowerment. The institute is helping him find work.</p></li>
+        <li id="siddique"><figure class="pic"><img src="img/stories/rajabazar-camp.jpg" alt="Residents of our shelter for men waiting their turn at a health check-up camp" width="600" height="400" loading="lazy" data-source="client" data-subject="health camp at the men's shelter"></figure>
+          <h3>Siddique no longer has to beg</h3><p class="story__tag">Shelter for men, Rajabazar</p>
+          <p>Siddique, who is in his sixties and has a disability, used to beg at Sealdah Station to get by. Our shelter staff met him there and brought him in to the shelter. We helped him get a disability certificate, so he could draw a monthly pension.</p></li>
+        <li id="mother"><figure class="pic"><img src="img/stories/womens-shelter.jpg" alt="Residents of our shelter for women at Telengabagan gathered under the shelter's sign for Basanta Utsab" width="600" height="400" loading="lazy" data-source="client" data-subject="shelter for women"></figure>
+          <h3>A young mother goes home safely</h3><p class="story__tag">Shelter for women, Telengabagan</p>
+          <p>The police brought a 20-year-old woman and her two small children to our shelter for women. Our staff counselled her and traced her family to Bihar, and a few days later she went home to her father's house. Our staff kept in touch with her after she went home.</p></li>
+        <li id="payel"><figure class="pic"><img src="img/stories/health-worker.jpg" alt="A health worker in a mask checking a resident at a health camp at our Kalighat shelter" width="600" height="400" loading="lazy" data-source="client" data-subject="health camp"></figure>
+          <h3>Payel, a staff member's daughter, becomes a nurse</h3><p class="story__tag">Our staff</p>
+          <p>Kanai came to Kolkata from North Dinajpur with little money, after two operations on his leg, and found work with us. His daughter Payel had passed Madhyamik and Higher Secondary in the first division. With a steady job, Kanai could keep her studying: she finished the nursing course at NRS Medical College with first-class marks and went on to work at Islampur Super Speciality Hospital.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section ground-sand" id="field" aria-labelledby="field-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="field-h">From the field</h2><p>What the work looks like week to week at our shelters, centres and school, from eye surgery to night rounds.</p></div>
+      <ul class="cards">
+        <li><figure class="pic"><img src="img/stories/field-eye.jpg" alt="Shelter residents with bandaged eyes after cataract surgery, with hospital staff in green scrubs" width="1000" height="752" loading="lazy" data-source="client" data-subject="cataract surgery"></figure>
+          <h3>Cataract surgery for eight residents</h3><p class="story__tag">Chandannagar shelter &middot; 2024</p>
+          <p>On 3 June 2024 eight residents of our Chandannagar shelter had cataract operations, and in July some had their second eye done, with Bhadreshwar Netra Darpan Hospital and Welfare Society and Chandannagar Municipal Corporation.</p></li>
+        <li><figure class="pic"><img src="img/stories/field-night.jpg" alt="Our staff member and railway police officers checking on people asleep on the platform at Asansol station at night" width="853" height="640" loading="lazy" data-source="client" data-subject="night rounds"></figure>
+          <h3>Night rounds at Asansol station</h3><p class="story__tag">Asansol station &middot; 2024</p>
+          <p>Our staff walk the platforms of Asansol station at night with railway police officers, checking on people sleeping there and offering them a bed at our shelter.</p></li>
+        <li><figure class="pic"><img src="img/stories/field-colours.jpg" alt="An elderly resident mixing yellow colour powder in a steel bowl on a mat at the Santipur shelter" width="960" height="720" loading="lazy" data-source="client" data-subject="making natural colours"></figure>
+          <h3>Holi colours made from vegetables</h3><p class="story__tag">Dishari, Santipur &middot; 2025</p>
+          <p>Before Holi 2025, residents of our Santipur shelter learned to make natural colours from vegetables, then played Holi with them at the shelter.</p></li>
+        <li><figure class="pic"><img src="img/stories/field-tejaswini.jpg" alt="Girls from our residential school in pink T-shirts and white caps, holding the school banner on the day of their training" width="1000" height="563" loading="lazy" data-source="client" data-subject="Tejaswini training trip"></figure>
+          <h3>Self-defence for the girls of Bijoygarh</h3><p class="story__tag">Residential school &middot; 2025</p>
+          <p>Girls from our residential school went to Narkel Bagan in Kasba for Tejaswini, Kolkata Police's self-defence training for girls.</p></li>
+        <li><figure class="pic"><img src="img/stories/field-fire.jpg" alt="A fire officer showing residents and staff of the Kalighat shelter how to use a fire extinguisher" width="960" height="720" loading="lazy" data-source="client" data-subject="fire safety training"></figure>
+          <h3>Fire safety at Kalighat</h3><p class="story__tag">Kalighat shelter &middot; 2025</p>
+          <p>Staff and residents of our Kalighat shelter learned to use fire extinguishers, so everyone in the building knows what to do in a fire.</p></li>
+        <li><div class="vid"><video controls preload="none" poster="video/amphan.jpg" width="400" height="400" aria-label="Families at a cyclone shelter in Patharpratima after Cyclone Amphan, May 2020"><source src="video/amphan.mp4" type="video/mp4"></video></div>
+          <h3>Waiting to go home after Amphan</h3><p class="story__tag">Patharpratima &middot; May 2020 &middot; 1 min</p>
+          <p>Families at a cyclone shelter in Patharpratima, filmed by our team. Their roofs were gone; we arranged tarpaulin so they could repair them and go home.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- in the news: our two TV clips are hosted here and play in place; Facebook and YouTube load only on a press of play (no third-party requests before) -->
+  <section class="section" id="news" aria-labelledby="news-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="news-h">In the news</h2><p>Television and online news reports on our shelters and the Nabadisha centre. Videos from Facebook and YouTube load only when you press play.</p></div>
+      <ul class="cards">
+        <li><div class="vid"><video controls preload="none" poster="video/lockdown-2.jpg" width="400" height="224" aria-label="Aarohi News report from our shelter for women, 2020"><source src="video/lockdown-2.mp4" type="video/mp4"></video></div>
+          <h3>Talking to the women at our shelter</h3><p class="story__tag">Aarohi News &middot; 2020 &middot; 3 min</p>
+          <p>Aarohi News visited our shelter for women in Telengabagan during the first lockdown and spoke with residents and staff.</p></li>
+        <li><div class="vid"><video controls preload="none" poster="video/lockdown-1.jpg" width="400" height="250" aria-label="Sambad Kolkata news report from our shelter for women, 2020"><source src="video/lockdown-1.mp4" type="video/mp4"></video></div>
+          <h3>A news report from the lockdown</h3><p class="story__tag">Sambad Kolkata &middot; 2020 &middot; 34 sec</p>
+          <p>Sambad Kolkata's report from our shelter for women in Telengabagan, during the first Covid lockdown.</p></li>
+        <li><div class="vid"><button class="vid__load" type="button" data-src="https://www.youtube-nocookie.com/embed/XqBxoaCBJm0?autoplay=1" data-title="A birthday at our Hooghly shelter"><img src="img/stories/video-hooghly.jpg" alt="" width="480" height="270" loading="lazy"><span class="vid__btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="sr-only">Play A birthday at our Hooghly shelter (loads YouTube)</span></button></div>
+          <h3>A birthday at our Hooghly shelter</h3><p class="story__tag">Hooghly Times &middot; YouTube</p>
+          <p>A local woman chose to spend her birthday with the residents of our Vivekananda Abasan shelter in Hooghly.</p>
+          <a class="link" href="https://www.youtube.com/watch?v=XqBxoaCBJm0">Watch on YouTube<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></li>
+        <li><div class="vid"><button class="vid__load" type="button" data-src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fnewsbharat24hrs%2Fvideos%2F1223609432626537%2F&amp;show_text=false&amp;autoplay=true" data-title="Tagore's birthday with Nabadisha"><img src="img/stories/video-tagore.jpg" alt="" width="526" height="296" loading="lazy"><span class="vid__btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="sr-only">Play Tagore's birthday with Nabadisha (loads Facebook)</span></button></div>
+          <h3>Tagore's birthday with Nabadisha</h3><p class="story__tag">News Bharat 24hrs &middot; May 2025</p><p>Nabadisha children and Maya Foundation marked Rabindranath Tagore's 164th birth anniversary at Ultadanga Police Station with Kolkata Police.</p>
+          <a class="link" href="https://www.facebook.com/newsbharat24hrs/videos/1223609432626537/">Watch on Facebook<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></li>
+        <li><div class="vid"><button class="vid__load" type="button" data-src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fnewsbharat24hrs%2Fvideos%2F1007989847936362%2F&amp;show_text=false&amp;autoplay=true" data-title="Basanta Utsab at Nabadisha"><img src="img/stories/video-basanta.jpg" alt="" width="526" height="296" loading="lazy"><span class="vid__btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="sr-only">Play Basanta Utsab at Nabadisha (loads Facebook)</span></button></div>
+          <h3>Basanta Utsab at Nabadisha</h3><p class="story__tag">News Bharat 24hrs &middot; Facebook</p><p>Spring colours with the children of our Nabadisha centre, held with Ultadanga Police Station.</p>
+          <a class="link" href="https://www.facebook.com/newsbharat24hrs/videos/1007989847936362/">Watch on Facebook<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></li>
+        <li><div class="vid"><button class="vid__load" type="button" data-src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fnewsbharat24hrs%2Fvideos%2F623161386935488%2F&amp;show_text=false&amp;autoplay=true" data-title="Nabadisha at Ultadanga"><img src="img/stories/video-nabadisha.jpg" alt="" width="526" height="296" loading="lazy"><span class="vid__btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="sr-only">Play Nabadisha at Ultadanga (loads Facebook)</span></button></div>
+          <h3>Nabadisha at Ultadanga</h3><p class="story__tag">News Bharat 24hrs &middot; Facebook</p><p>A report on Nabadisha, the after-school centre we run with Kolkata Police at Ultadanga Police Station.</p>
+          <a class="link" href="https://www.facebook.com/newsbharat24hrs/videos/623161386935488/">Watch on Facebook<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+
+<footer class="footer closing footer--dark ground-inverse site-footer" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta give-strip">
+      <div class="give-strip__head">
+        <h2 id="close-h">Give where it's needed most</h2>
+        <p>Donations are tax-exempt under Section 80G. You get the receipt by email.</p>
+      </div>
+      <!-- no script: one click sends donate.html?freq=once|monthly&amount=500..5000 (the pressed button's value), where the payment is made -->
+      <form class="give" action="donate.html" method="get">
+        <fieldset>
+          <legend>How often</legend>
+          <input type="radio" name="freq" id="g-once" value="once" checked><label for="g-once"><span>Once</span></label>
+          <input type="radio" name="freq" id="g-monthly" value="monthly"><label for="g-monthly"><span>Monthly</span></label>
+        </fieldset>
+        <fieldset class="give__amounts">
+          <legend>Amount</legend>
+          <button class="give__amt" type="submit" name="amount" value="500">Donate ₹500</button><button class="give__amt" type="submit" name="amount" value="1000">Donate ₹1,000</button><button class="give__amt" type="submit" name="amount" value="2000">Donate ₹2,000</button><button class="give__amt" type="submit" name="amount" value="5000">Donate ₹5,000</button>
+        </fieldset>
+        <p><a class="link" href="donate.html">Give another amount</a></p>
+      </form>
+    </div>
+    <div class="closing__links">
+      <div class="grid site-footer__grid">
+        <div class="span-4 site-footer__brand">
+          <a class="footer__mark" href="index.html"><img class="logo-tile" src="img/mark.png" alt="" width="94" height="77" loading="lazy">Maya Foundation</a>
+          <p>A registered society in Kolkata since 2001, running shelters, a girls' school and health camps across West Bengal.</p>
+          <!-- shortcut: mailto stand-in until the newsletter service is chosen; swap action for its form address -->
+          <form class="form" id="news" action="mailto:news@mayafoundation.example" method="post" enctype="text/plain" data-endpoint="" novalidate>
+            <div class="field"><label for="n-email">One story a month from our centres</label>
+              <input id="n-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="n-email-err">
+              <p class="field__error" id="n-email-err" hidden>Write an email address with an @, like name@gmail.com.</p></div>
+            <div class="btn-row"><button class="btn btn--secondary" type="submit">Subscribe</button></div>
+            <p class="form__status" role="status" data-form-status></p>
+          </form>
+        </div>
+        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="about.html#profile">Who we are</a></li><li><a href="about.html#governing-body">Governing body</a></li><li><a href="about.html#reports">Annual reports</a></li><li><a href="about.html#partners">Partners</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>What we do</h3><ul><li><a href="programmes.html#shelters">Shelters</a></li><li><a href="programmes.html#school">School for girls</a></li><li><a href="programmes.html#health">Health camps</a></li><li><a href="stories.html">Stories</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Get involved</h3><ul><li><a href="donate.html">Donate</a></li><li><a href="get-involved.html#volunteer">Volunteer</a></li><li><a href="get-involved.html#intern">Internships</a></li><li><a href="contact.html">Contact us</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Reach us</h3><ul><li>Adhar Chandra Das Lane, Kolkata</li><li><a href="tel:+919230810206">+91 92308 10206</a></li><li><a href="https://www.facebook.com/mayafoundation.net/">Facebook</a></li><li><a href="https://www.instagram.com/mayafoundation_ngo/">Instagram</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Maya Foundation &middot; Society reg. S/1L/8159 &middot; NGO Darpan WB/2017/0120309</span>
+        <span><a href="privacy.html">Privacy</a> &nbsp; <a href="terms.html">Terms</a> &nbsp; <a href="refund.html">Refunds</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar ground-inverse" aria-label="Quick actions">
+  <a class="btn btn--primary" href="donate.html">Donate</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="bits.js?v=3"></script>
+<script type="module" src="subnav.js?v=3"></script>
+<script>
+  // a news video from Facebook or YouTube: its player loads only when the visitor presses play
+  document.querySelectorAll('.vid__load').forEach(b => b.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = b.dataset.src; f.title = b.dataset.title;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    b.replaceWith(f); f.focus();
+  }));
+</script>
+</body>
+</html>
