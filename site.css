@@ -239,3 +239,28 @@ main a { text-underline-offset: .18em; text-decoration-thickness: 1px; }
 @media (max-width: 1023px) { main > .hero.hero--page { min-height: 0; } .hero--page .hero__text { min-height: 21rem; } }
 @media (max-width: 639px) { .hero--page .hero__text { min-height: 26rem; } }
 @media (max-width: 639px) and (min-height: 701px) { .hero--page { --photo: 32svh; } }
+
+/* ------------------------------------------------------------------ page transitions: moving between pages, the page you
+   leave sinks back into a teal frame and fades, while the next page opens out in a circle from the point you clicked,
+   settling from slightly large to its place. Only transform, opacity and clip-path move, which the graphics card runs
+   by itself, so it stays smooth while the new page is still loading (blur, brightness and a gradient mask were dropped:
+   they were redrawn on every frame and made it lag). vt.js passes the click point (--vt-x, --vt-y) and the distance to
+   the farthest corner (--vt-end); without them (back, forward, a typed address) it opens from the middle. The nav and
+   the phone's Donate bar hold still. Browsers without cross-page view transitions (Firefox for now) change page as
+   before; reduced motion turns it off. */
+@view-transition { navigation: auto; }
+.site-nav { view-transition-name: site-nav; }
+.actionbar { view-transition-name: actionbar; }
+
+::view-transition { background: #0b3a3e; }   /* the teal the old page sinks into: fading it dims it, with no filter */
+::view-transition-group(*) { animation-duration: 900ms; }
+::view-transition-old(root) { animation: vt-sink 700ms cubic-bezier(.22, 1, .36, 1) both; transform-origin: var(--vt-x, 50%) var(--vt-y, 50%); }
+::view-transition-new(root) { animation: vt-open 900ms cubic-bezier(.65, 0, .35, 1) both; transform-origin: var(--vt-x, 50%) var(--vt-y, 50%); }
+@keyframes vt-sink {
+  to { transform: scale(.92); opacity: .2; }
+}
+@keyframes vt-open {
+  from { clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 50%)); transform: scale(1.06); }
+  to   { clip-path: circle(var(--vt-end, 75vmax) at var(--vt-x, 50%) var(--vt-y, 50%)); transform: none; }   /* vt.js: the farthest corner */
+}
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
